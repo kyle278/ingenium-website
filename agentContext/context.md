@@ -1,7 +1,9 @@
 # Global Context
 
-## Current portfolio
-The shared website gallery and homepage rail use `lib/current-projects.ts` with local WebP previews and `ProjectSampleBadge` status labels. BYF Portarlington is listed as WIP, linking to its Vercel sample. This is separate from the optional Portal case-study feed. The BYF addition is prepared in the current-projects checkout from verified production b653b7b; preserve concurrent portfolio additions before publishing.
+## Current portfolio source - 2 December 2026
+
+The shared lib/current-projects.ts registry drives HomeProjectRail and CurrentProjects, with thirteen entries. BYF Portarlington is WIP with its real 1200x833 homepage preview and public sample URL. EPX Interiors, Taking Care of Beauty, Earth & Aura, the refreshed Connie navigation preview and Farrell live-domain/status correction are preserved from production source d1c653b. The combined source is C:/Users/kyler/Desktop/Projects/ingenium-website-current-projects on Kyle/add-byf-wip. ProjectSampleBadge supplies visible and accessible WIP/Sample labels; no Portal, CMS, environment or layout changes are needed. Earlier release-source notes below are historical.
+
 
 ## Portal-managed Blog
 

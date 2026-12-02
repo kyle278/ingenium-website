@@ -312,3 +312,10 @@ This file is mandatory for all tasks.
   - `app/api/portal/agentContext/context.md`
   - `app/api/portal/agentContext/architecture.md`
   - `Agents/Plans/production-form-submit-rls-fix.md`
+
+## 2026-12-02 - Portfolio additions and live project corrections
+- Categories: UI CHANGE, BUG FIX, IMPROVEMENT, DOCUMENTATION, PROCESS
+- Added EPX Interiors, Taking Care of Beauty and Earth & Aura to lib/current-projects.ts, shared by homepage rail and Results gallery, with compressed real homepage screenshots.
+- Corrected Farrell Cleaning to its live domain and added an explicit live exception in ProjectSampleBadge.tsx. Replaced Connie Byrne Yoga preview with a dated screenshot showing all navigation links and Book a Class.
+- Existing layout and WIP statuses retained. Updated global/website context, plan, communication log and prevention lesson.
+- Validation: 91 tests passed and touched source lint passed. Vercel production build/TypeScript passed. Live homepage and Results verified at 1440px and 390px: 12 projects, decoded images, correct Farrell link/label, no overflow or page errors. Deployment dpl_EJESefii4vykRrTdUcVkPhfqCSTq.

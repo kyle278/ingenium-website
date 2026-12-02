@@ -21,10 +21,10 @@ export interface TeamMemberRecord {
 export const teamMembers: TeamMemberRecord[] = [
   {
     name: "Kyle Redmond",
-    role: "Founder / Delivery",
+    role: "Founder / Head of Delivery",
     email: "kyle@ingeniumconsulting.net",
     linkedinUrl: "https://www.linkedin.com/in/kyle-redmond-2020/",
-    category: "Founder / Delivery",
+    category: "Founder / Head of Delivery",
     accent: "from-[rgba(0,87,191,0.18)] via-white to-[rgba(0,103,102,0.14)]",
     summary:
       "Kyle leads delivery architecture, product implementation, and the technical decisions that keep websites, CRM, and automation working as one operating system.",
@@ -33,10 +33,10 @@ export const teamMembers: TeamMemberRecord[] = [
   },
   {
     name: "Clayton Long",
-    role: "Co-Owner / Sales",
+    role: "Co-Owner / Head of Sales",
     email: "clayton@ingeniumconsulting.net",
     linkedinUrl: "https://www.linkedin.com/in/clayton-long-518201368/",
-    category: "Co-Owner / Sales",
+    category: "Co-Owner / Head of Sales",
     accent: "from-[rgba(0,103,102,0.16)] via-white to-[rgba(0,87,191,0.10)]",
     summary:
       "Clayton owns commercial conversations, qualification, and sales process clarity so prospects understand the work, the rollout, and the right next step quickly.",

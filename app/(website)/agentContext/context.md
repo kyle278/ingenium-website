@@ -1,5 +1,8 @@
 # Website Area Context
 
+## Website portfolio
+Our Work (`/results#current-projects`) and the homepage rail share the current-project registry. BYF Portarlington is WIP with its real preview screenshot and direct public website URL. Preserve the existing card layout, keyboard labels and other project statuses.
+
 ## Portal-managed Blog
 
 - `/blog` and its article, archive, search, preview and RSS routes consume Portal Blog v1 through `lib/blog/client.ts`. Server-rendered articles and metadata use the same immutable revision. Website credentials are site-scoped server-only Blog credentials; no Portal service-role/encryption/storage key is installed here.

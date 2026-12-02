@@ -1,5 +1,8 @@
 # Global Context
 
+## Current portfolio
+The shared website gallery and homepage rail use `lib/current-projects.ts` with local WebP previews and `ProjectSampleBadge` status labels. BYF Portarlington is listed as WIP, linking to its Vercel sample. This is separate from the optional Portal case-study feed. The BYF addition is prepared in the current-projects checkout from verified production b653b7b; preserve concurrent portfolio additions before publishing.
+
 ## Portal-managed Blog
 
 - `/blog` and its article, archive, search, preview and RSS routes consume Portal Blog v1 through `lib/blog/client.ts`. Server-rendered articles and metadata use the same immutable revision. Website credentials are site-scoped server-only Blog credentials; no Portal service-role/encryption/storage key is installed here.

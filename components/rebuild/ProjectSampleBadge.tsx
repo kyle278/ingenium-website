@@ -1,7 +1,7 @@
 import { PanelsTopLeft } from "lucide-react";
 import styles from "./project-sample-badge.module.css";
 
-const workInProgress = new Set(["fight-factory-pro-wrestling", "attic-jiu-jitsu", "kennypm", "tantrum"]);
+const workInProgress = new Set(["byf-portarlington", "fight-factory-pro-wrestling", "attic-jiu-jitsu", "kennypm", "tantrum"]);
 
 export function getProjectBadge(url: string, slug: string) {
   if (workInProgress.has(slug)) return "WIP";

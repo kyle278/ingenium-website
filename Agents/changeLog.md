@@ -1,5 +1,12 @@
 # Changelog
 
+- Date: 2026-12-02
+- Task: Add BYF Portarlington to Our Work as WIP
+- Categories: `UI CHANGE`, `DOCUMENTATION`, `PROCESS`
+- Summary: Added BYF's public preview URL and genuine compressed homepage screenshot to the shared portfolio registry; reused the existing WIP badge and accessible label behavior in the gallery and rail.
+- Impact: Visitors can open the BYF sample and see that it remains in progress. Existing layout and integrations are preserved.
+- Key files: `lib/current-projects.ts`, `components/rebuild/ProjectSampleBadge.tsx`, `public/project-previews/byf-portarlington-20261202.webp`, task plan/communication and global/website context files.
+
 This file is mandatory for all tasks.
 
 ## Entry Template

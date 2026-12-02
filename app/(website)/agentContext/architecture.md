@@ -1,5 +1,8 @@
 # Website Area Architecture
 
+## Website portfolio
+`CurrentProjects` and `RecentProjectsRail` read `lib/current-projects.ts`; `ProjectSampleBadge` identifies BYF's slug as WIP before the generic Vercel Sample rule. Local thumbnails are served through Next Image. This listing is independent of Portal editorial case studies.
+
 ## Portal-managed Blog
 
 - `/blog` and its article, archive, search, preview and RSS routes consume Portal Blog v1 through `lib/blog/client.ts`. Server-rendered articles and metadata use the same immutable revision. Website credentials are site-scoped server-only Blog credentials; no Portal service-role/encryption/storage key is installed here.

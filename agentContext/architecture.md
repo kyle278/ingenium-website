@@ -1,5 +1,8 @@
 # Global Architecture
 
+## Current portfolio rendering
+`lib/current-projects.ts` supplies both `CurrentProjects` and `RecentProjectsRail`; `ProjectSampleBadge` supplies visible and accessible WIP/Sample labels. BYF uses a local 1200x833 WebP and its public homepage URL. No Portal API, CMS release or environment change is required for this listing.
+
 ## Portal-managed Blog
 
 - `/blog` and its article, archive, search, preview and RSS routes consume Portal Blog v1 through `lib/blog/client.ts`. Server-rendered articles and metadata use the same immutable revision. Website credentials are site-scoped server-only Blog credentials; no Portal service-role/encryption/storage key is installed here.

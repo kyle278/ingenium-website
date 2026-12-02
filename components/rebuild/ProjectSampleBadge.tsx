@@ -4,6 +4,8 @@ import styles from "./project-sample-badge.module.css";
 const workInProgress = new Set(["fight-factory-pro-wrestling", "attic-jiu-jitsu", "kennypm", "tantrum"]);
 
 export function getProjectBadge(url: string, slug: string) {
+  // Live client work can also use its Vercel deployment address.
+  if (slug === "farrell-cleaning") return null;
   if (workInProgress.has(slug)) return "WIP";
   return new URL(url).hostname.endsWith(".vercel.app") ? "Sample" : null;
 }

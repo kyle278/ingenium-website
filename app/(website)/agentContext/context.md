@@ -1,5 +1,10 @@
 # Website Area Context
 
+## Current portfolio source - 2 December 2026
+
+Production source is C:/Users/kyler/.codex/worktrees/ingenium-crm-preview-build/ingenium-website (base b653b7b). lib/current-projects.ts drives both HomeProjectRail and CurrentProjects, now with twelve entries including EPX Interiors, Taking Care of Beauty and Earth & Aura. Local dated WebP screenshots are captured from their deployed homepages. Connie Byrne Yoga uses the 20261202 capture with visible navigation and Book a Class. Farrell Cleaning links to its live www.farrellcleaning.ie domain and has an explicit live exception in ProjectSampleBadge even when linked through Vercel. Preserve existing WIP classifications. Earlier release-source notes below are historical.
+
+
 ## Portal-managed Blog
 
 - `/blog` and its article, archive, search, preview and RSS routes consume Portal Blog v1 through `lib/blog/client.ts`. Server-rendered articles and metadata use the same immutable revision. Website credentials are site-scoped server-only Blog credentials; no Portal service-role/encryption/storage key is installed here.

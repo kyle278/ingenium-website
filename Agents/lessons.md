@@ -18,3 +18,10 @@
 - Root cause: I did not do a targeted review of async helper return types in touched client/runtime files after changing the tracker bootstrap flow.
 - Prevention rule: When TypeScript cannot be run locally, inspect touched async helpers for declared promise types versus chained `fetch`/`then`/`catch` return values and normalize them explicitly.
 - Verification step added: For touched async helpers, check whether the declared promise type matches the final chained expression type and add `then(() => undefined)` or explicit annotations where needed.
+
+- Date: 2026-12-02
+- Task: Portfolio live status and preview correction
+- What went wrong: Farrell Cleaning was labelled Sample based on a Vercel URL; Connie screenshot omitted navigation.
+- Root cause: Hosting address inferred project status; capture did not wait for rendered navigation.
+- Prevention rule: Preserve explicit known live classifications regardless of hosting address, link canonical live domains, and visually inspect headers after font/animation readiness before publishing previews.
+- Verification step added: Check live badge exception plus both gallery/rail labels; inspect the actual captured screenshot for navigation and primary action.

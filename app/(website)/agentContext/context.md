@@ -1,9 +1,10 @@
 # Website Area Context
 
-## Current portfolio source - 2 December 2026
+## Current project showcase - 3 December 2026
 
-The shared lib/current-projects.ts registry drives HomeProjectRail and CurrentProjects, with thirteen entries. BYF Portarlington is WIP with its real 1200x833 homepage preview and public sample URL. EPX Interiors, Taking Care of Beauty, Earth & Aura, the refreshed Connie navigation preview and Farrell live-domain/status correction are preserved from production source d1c653b. The combined source is C:/Users/kyler/Desktop/Projects/ingenium-website-current-projects on Kyle/add-byf-wip. ProjectSampleBadge supplies visible and accessible WIP/Sample labels; no Portal, CMS, environment or layout changes are needed. Earlier release-source notes below are historical.
+The production source is C:/Users/kyler/.codex/worktrees/ingenium-crm-preview-build/ingenium-website on Kyle/filtered-project-showcase-20261203, based on 31c05cc (latest published leadership titles plus thirteen projects including BYF). lib/current-projects.ts is the typed shared registry: real desktop/mobile screenshot paths, client accent color, description and many-to-many industries/types. filterProjects applies OR within each group, AND between groups and text search. Add tags to the shared taxonomy and any applicable arrays; never infer ecommerce from a product catalogue alone.
 
+Our Work (/results) now leads with the approved concept 4 editorial gallery, sticky searchable filter sidebar and client-tinted desktop/mobile compositions; CRM/quote proof and templates remain below. CurrentProjects owns multi-select/reset/empty state and mobile filter disclosure; ProjectPreview is shared with the existing homepage rail. Capture evidence and verification are in .vercel/showcase-20261203; all 26 assets are actual homepage captures dated 20261203. ProjectSampleBadge retains known live/WIP/preview classification; Farrell uses its live domain. No Portal, CMS, form, SEO contract or client-site mutations are required. Older release-source sections below are historical.
 
 ## Portal-managed Blog
 

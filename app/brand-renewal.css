@@ -182,3 +182,10 @@
   .brand-visibility .rebuild-button-secondary { width: 100%; }
   body:has(.local-mobile-call) .consent-settings { bottom: calc(var(--brand-mobile-contact-offset) + env(safe-area-inset-bottom)); }
 }
+/* The approved project showcase leads Our Work; existing CRM proof follows. */
+.work-showcase-intro { padding-top: var(--core-space-12, 3rem); }
+.work-showcase-intro h1 { font: 650 clamp(2.75rem, 5vw, 4.5rem)/1.1 var(--font-display); letter-spacing: -.055em; }
+.work-showcase-intro > p { margin-top: var(--space-sm); color: var(--color-text-muted); font-size: clamp(1.05rem, 1.8vw, 1.3rem); }
+.work-showcase-intro > a { margin-top: var(--space-md); font-size: .8125rem; }
+.work-showcase-intro + #current-projects { margin-top: var(--space-xl); }
+.work-hero #work-systems-heading { font: 650 clamp(2rem, 3.6vw, 3.25rem)/1.1 var(--font-display); letter-spacing: -.045em; }

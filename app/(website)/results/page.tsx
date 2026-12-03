@@ -24,10 +24,18 @@ export default async function ResultsPage() {
   const { projects } = await getPublishedProjects();
 
   return <EditorFlow containerId="rebuild.app.website.results.page.tsx.flow.ef446cdafbd9" className="local-page core-packages-page">
-    <EditorSection editorId="rebuild.app.website.results.page.tsx.section.2b4bb7136778" className="crm-hero work-hero" aria-labelledby="work-heading">
+    <EditorSection editorId="work.showcase.intro" className="work-showcase-intro" aria-labelledby="work-heading">
+      <h1 id="work-heading">Our work.</h1>
+      <p>Websites built around real businesses.</p>
+      <a href="#crm-workflows" className="rebuild-text-link">Looking for CRM &amp; automation? <ArrowDown size={15} aria-hidden="true" /></a>
+    </EditorSection>
+
+    <CurrentProjects />
+
+    <EditorSection editorId="rebuild.app.website.results.page.tsx.section.2b4bb7136778" className="crm-hero work-hero" aria-labelledby="work-systems-heading">
       <div className="crm-hero-copy">
         <p className="brand-eyebrow"><EditorText editorId="rebuild.app.website.results.page.tsx.text.dbf55680228b" tag="p" value="Our work & examples" /></p>
-        <h1 id="work-heading"><EditorText editorId="rebuild.app.website.results.page.tsx.text.a1ecb6c99b75" tag="h1" value="See what happens after the enquiry." /></h1>
+        <h2 id="work-systems-heading"><EditorText editorId="rebuild.app.website.results.page.tsx.text.a1ecb6c99b75" tag="h2" value="See what happens after the enquiry." /></h2>
         <p className="rebuild-lead"><EditorText editorId="rebuild.app.website.results.page.tsx.text.09c42820c76f" tag="p" value="See how a team can use CRM to manage quotes and renewals. When the website is part of the problem, see what a better enquiry form can add." /></p>
         <div className="core-hero-actions">
           <a href="#crm-workflows" className="rebuild-button">See CRM workflows <ArrowDown size={17} aria-hidden="true" /></a>
@@ -55,7 +63,6 @@ export default async function ResultsPage() {
       <ProjectProof />
     </EditorSection>}
 
-    <CurrentProjects heading="Website projects" />
     <EditorSection editorId="rebuild.app.website.results.page.tsx.section.576f826e08f9" id="examples" className="local-example-pair" aria-label="Illustrative website designs">
       {websiteExamples.map(example => <article key={example.src}>
         <EditorImage editorId="rebuild.app.website.results.page.tsx.image.81381015912b" identity={example.src} src={example.src} alt={example.text} width={1200} height={800} sizes="(max-width: 820px) 90vw, 580px" />

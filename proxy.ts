@@ -70,6 +70,11 @@ function existingProxy(request: NextRequest) {
 }
 
 export async function proxy(request: NextRequest) {
+  // Public consent routes own their health, privacy and session responses. Never
+  // redirect their codes through the editor, SEO service or canonical-host gate.
+  if (["/unsubscribe", "/email-preferences"].includes(request.nextUrl.pathname)) {
+    return NextResponse.next();
+  }
   const gate = existingProxy(request);
   if (gate.status !== 200) return gate;
   if (request.nextUrl.searchParams.get("__ingenium_editor")==="1") {

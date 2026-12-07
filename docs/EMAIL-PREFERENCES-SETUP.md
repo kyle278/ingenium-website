@@ -134,8 +134,20 @@ expired links, malformed state, private headers and secret exclusion.
 
 ## Deployed acceptance and blockers
 
+The pages were subsequently deployed on 7 December 2026 as
+`dpl_GEtDb3dkpgQdJysaSQRntFDP1XWp`, application commit `9f570a9`, on top of the
+exact current production source `6894bc5`. Both public pages now return HTTP 200
+on `www.ingeniumconsulting.net`. Live Edge/Chromium checks at 1440px and 390px
+passed: correct brand assets/styles, private/no-referrer headers, no scripts,
+no overflow and no page errors. Homepage, Results and About also returned 200.
+All 108 tests in the production checkout passed, as did scoped ESLint and the
+Vercel build/TypeScript checks. The production environment has no preference
+centre ID, issued key or challenge. Both health URLs therefore honestly return
+HTTP 503 with `Verification is not configured`. Portal activation and live
+recipient acceptance remain outstanding; this deployment does not claim them.
+
 Read-only production checks on 7 December 2026 returned **HTTP 404** for both
-public health URLs. A public TXT lookup for
+public health URLs **before this deployment**. A public TXT lookup for
 `_ingenium-preferences.www.ingeniumconsulting.net` returned `ENOTFOUND`. The new
 routes and verification record are therefore not verified on production. No
 live recipient consent was changed or tested.

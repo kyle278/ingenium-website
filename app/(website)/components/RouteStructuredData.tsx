@@ -1,3 +1,4 @@
+import { tools, version } from "@/lib/business-tools";
 import { getSeoRevision,mergeManagedSchemas } from "@/lib/portalIntegration/seo-runtime";
 import { pageSeo as managedSeo } from "@/lib/portalIntegration/seo-adapter";
 
@@ -19,6 +20,8 @@ import {
 type JsonLd = Record<string, unknown>;
 
 const routeLabelMap: Record<string, string> = {
+  "/tools": "Free business tools",
+  ...Object.fromEntries(tools.map(t => ["/tools/" + t.slug, t.title])),
   "/packages": "Packages",
   "/starter-website": "Starter Website",
   "/business-growth": "Business Growth",
@@ -155,7 +158,31 @@ function buildWebPageSchema(pathname: string): JsonLd | null {
   const config = pageSeo[normalizedPathname];
   if (!config || config.noIndex) return null;
 
+  const tool = tools.find(t => "/tools/" + t.slug === normalizedPathname);
+  const url = toAbsoluteUrl(normalizedPathname);
+  const mainEntity = tool ? {
+    "@type": "WebApplication",
+    "@id": url + "#tool",
+    name: tool.title,
+    description: config.description,
+    url,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Any",
+    browserRequirements: "JavaScript enabled",
+    softwareVersion: version,
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: 0, priceCurrency: "EUR", url },
+    publisher: { "@id": SITE_URL + "/#organization" },
+  } : normalizedPathname === "/tools" ? {
+    "@type": "ItemList",
+    numberOfItems: tools.length,
+    itemListElement: tools.map((t, i) => ({
+      "@type": "ListItem", position: i + 1, name: t.title, url: url + "/" + t.slug,
+    })),
+  } : undefined;
   return {
+    mainEntity,
+    ...(config.socialImage && { image: SITE_URL + config.socialImage }),
     "@context": "https://schema.org",
     "@type": config.pageType ?? "WebPage",
     "@id": `${toAbsoluteUrl(normalizedPathname)}#webpage`,

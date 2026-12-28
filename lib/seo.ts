@@ -1,3 +1,5 @@
+import { tools } from "@/lib/business-tools";
+import { guides } from "@/lib/tool-guides";
 import type { Metadata } from "next";
 
 function resolveSiteUrl() {
@@ -103,6 +105,7 @@ export type PageSeoConfig = {
   description: string;
   path: string;
   keywords: string[];
+  socialImage?: string;
   ogTitle?: string;
   ogDescription?: string;
   noIndex?: boolean;
@@ -382,6 +385,23 @@ for (const path of ["/phone-ringing-website", "/never-miss-a-lead", "/leads-to-j
   pageSeo[path].noIndex = true;
 }
 
+pageSeo["/tools"] = {
+  path: "/tools", title: "Free Business Calculators & Assessments | Ingenium",
+  pageType: "CollectionPage",
+  socialImage: "/tools/previews/directory.png",
+  description: `Explore ${tools.length} free calculators and assessments for sales, CRM, marketing, website conversions, automation and operations. No sign-up required.`,
+  keywords: ["business calculators", "free business tools"],
+};
+for (const tool of tools) {
+  const path = "/tools/" + tool.slug;
+  const guide = guides[tool.slug];
+  pageSeo[path] = {
+    path, title: guide.title + " | Ingenium",
+    description: guide.description,
+    socialImage: "/tools/previews/" + tool.slug + ".png",
+    keywords: [tool.title, tool.category],
+  };
+}
 export const PAGE_SEO = pageSeo;
 
 export const PRIVATE_PATHS = ["/website-brief"] as const;
@@ -398,7 +418,7 @@ export const PUBLIC_DISCOVERY_PATHS = Object.entries(pageSeo)
 export function buildMetadata(config: PageSeoConfig): Metadata {
   const canonical = config.path === "/" ? SITE_URL : `${SITE_URL}${config.path}`;
   const socialImage = {
-    url: DEFAULT_SOCIAL_IMAGE,
+    url: config.socialImage ? SITE_URL + config.socialImage : DEFAULT_SOCIAL_IMAGE,
     width: 1200,
     height: 630,
     alt: `${SITE_NAME} social preview`,

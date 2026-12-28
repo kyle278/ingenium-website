@@ -13,7 +13,7 @@ const services = [
   { href: "/business-growth", title: "Business Growth", detail: "Website, CRM and an organised first response." },
   { href: "/crm-automation", title: "CRM & Automation", detail: "Customer records, workflows and less admin." },
 ];
-const links = [{ href: "/results", label: "Our work" }, { href: "/how-it-works", label: "How it works" }, { href: "/packages", label: "Pricing" }, { href: "/blog", label: "Blog" }, { href: "/about", label: "About" }];
+const links = [{ href: "/results", label: "Our work" }, { href: "/how-it-works", label: "How it works" }, { href: "/packages", label: "Pricing" }, { href: "/blog", label: "Blog" }, { href: "/tools", label: "Free tools" }, { href: "/about", label: "About" }];
 
 export default function SiteNav() {
   const pathname = usePathname();

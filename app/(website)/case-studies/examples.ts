@@ -1,6 +1,6 @@
 export const examples = [
   {
-    slug: "joinery-quotes", sector: "Joinery",
+    slug: "joinery-quotes", alt: "An estimator compares the original and revised kitchen quotes beside worktop samples.", sector: "Joinery",
     title: "Who follows up when a kitchen quote goes quiet?",
     summary: "A Cork joinery workshop needs a way to track revised quotes while its owner is out fitting kitchens.",
     gap: "A homeowner asks for a different worktop. The estimator emails a revised price on Friday, but the office diary still shows a Monday reminder for the original quote. The person making the call has no way to tell which version the homeowner saw.",
@@ -9,7 +9,7 @@ export const examples = [
     href: "/ebooks/my-quotes-go-cold.pdf", action: "Download the quote follow-up guide"
   },
   {
-    slug: "trade-orders", sector: "Distribution",
+    slug: "trade-orders", alt: "Two matching pick tickets numbered A-214 sit above identical trays of cable and switches.", sector: "Distribution",
     title: "When two salespeople pick up the same order",
     summary: "An electrical wholesaler needs to connect phone calls and emailed parts lists without creating duplicate orders.",
     gap: "An electrician sends a parts list to the trade desk, then calls to check collection times. A second salesperson starts another order. Both requests reach the warehouse and two people begin picking the same items.",
@@ -18,7 +18,7 @@ export const examples = [
     href: "/tools/business-process-mapping-generator", action: "Map your order process"
   },
   {
-    slug: "survey-handover", sector: "Professional services",
+    slug: "survey-handover", alt: "An agent hands the front door key to a surveyor carrying a floor plan.", sector: "Professional services",
     title: "What does a surveyor need before a site visit?",
     summary: "A Dublin surveying practice wants to stop chasing access details on the morning of an appointment.",
     gap: "A buyer accepts a survey fee and the office reserves a slot. The estate agent holds the keys, but the surveyor only has the buyer’s details. An appointment in the diary looks confirmed even though nobody has arranged entry.",

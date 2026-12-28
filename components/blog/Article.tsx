@@ -1,3 +1,4 @@
+import { editorialCover } from "@/lib/blog/editorial-covers";
 import Link from "next/link";
 import { BlogBody, articleJsonLd, jsonLdString } from "@/lib/blog/renderer";
 import type { PublishedArticle } from "@/lib/blog/contracts";
@@ -13,7 +14,8 @@ export async function Article({
   preview?: boolean;
   siteName?: string;
 }) {
-  const cover = post.cover_media_id && post.media[post.cover_media_id],
+  const illustration = preview ? undefined : editorialCover(post.slug),
+    cover = illustration ?? (post.cover_media_id && post.media[post.cover_media_id]),
     category = post.categories[0];
   const related =
     !preview && post.related_ids.length
@@ -82,7 +84,7 @@ export async function Article({
             src={cover.url}
             width={cover.width}
             height={cover.height}
-            alt={post.cover_alt}
+            alt={illustration?.alt || post.cover_alt}
             fetchPriority="high"
           />
         </figure>
@@ -127,7 +129,7 @@ export async function Article({
             __html: jsonLdString({
               "@context": "https://schema.org",
               "@graph": [
-                articleJsonLd(post, siteName),
+                { ...articleJsonLd(post, siteName), ...(illustration ? { image: [new URL(illustration.url, post.url).href] } : {}) },
                 {
                   "@type": "BreadcrumbList",
                   "@id": `${post.url}#breadcrumb`,

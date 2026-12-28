@@ -11,7 +11,7 @@ export default function CaseStudiesPage() {
       These three fictional examples show how a team could improve everyday work. For published client projects, <Link className="consult-link" href="/results">see our work</Link>.
     </LibraryHeader>
     <LibraryGrid>{examples.map(item => <ResourceCard key={item.slug} title={item.title}
-      summary={item.summary} href={"/case-studies/sample/"+item.slug} image={"/case-studies/"+item.slug+".webp"}
+      summary={item.summary} href={"/case-studies/sample/"+item.slug} alt={item.alt} image={"/case-studies/"+item.slug+".webp"}
       label={"Sample case study · "+item.sector} action="Read sample" />)}</LibraryGrid>
     <ConsultingCta />
   </div>;

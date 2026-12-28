@@ -21,7 +21,7 @@ export default async function Example(props:Props) {
       <strong>Sample case study · {item.sector}</strong><br/>This fictional scenario illustrates a proposed workflow. It describes no actual client or measured results.
     </LibraryHeader>
     <div className={styles.story}>
-      <Image src={"/case-studies/"+item.slug+".webp"} alt="" width={1200} height={675} sizes="(max-width: 800px) 95vw, 768px" />
+      <Image src={"/case-studies/"+item.slug+".webp"} alt={item.alt} width={1200} height={675} sizes="(max-width: 800px) 95vw, 768px" />
       <h2>Where the work stalls</h2><p>{item.gap}</p>
       <h2>What to change</h2><p>{item.change}</p>
       <h2>How to test it</h2><p>{item.test}</p>

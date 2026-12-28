@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import Link from "next/link";
+import ConsultationLink from "./ConsultationLink";
 import { ArrowLeft, ArrowRight, Check, Printer } from "lucide-react";
 import {
   errorFor,
@@ -181,9 +181,7 @@ function Results({ tool, output }: { tool: Tool; output: Outcome }) {
           <Printer size={18} />
           Print or save as PDF
         </button>
-        <Link className="bt-consult" href="/book-a-call">
-          Discuss your results <ArrowRight size={17} />
-        </Link>
+        <ConsultationLink tool={tool} />
       </div>
     </>
   );
@@ -464,7 +462,7 @@ export default function Calculator({ tool }: { tool: Tool }) {
           {output.actions.map((a) => (
             <p key={a}>{a}</p>
           ))}
-          <p>Discuss your results · www.ingeniumconsulting.net/book-a-call</p>
+          <p>Discuss your results · www.ingeniumconsulting.net/book-a-call?tool={tool.slug}</p>
         </article>
       )}
     </>

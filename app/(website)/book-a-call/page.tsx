@@ -1,3 +1,5 @@
+import { tools } from "@/lib/business-tools";
+import { consultingServices } from "@/lib/consulting";
 import { packageRequestTime } from "@/lib/package-request-time";
 
 import Link from "next/link";
@@ -35,8 +37,10 @@ const packageCall = {
 function calendarUrl() {
   try { const url = new URL(process.env.NEXT_PUBLIC_BOOKING_URL || ""); return url.protocol === "https:" && !url.username && !url.password ? url.href : null; } catch { return null; }
 }
-export default async function BookCallPage({ searchParams }: { searchParams: Promise<{ service?: string; package?: string }> }) {
-  const { service, package: packageId } = await searchParams;
+export default async function BookCallPage({ searchParams }: { searchParams: Promise<{ service?: string; package?: string; tool?: string; focus?: string }> }) {
+  const { service, package: packageId, tool, focus } = await searchParams;
+  const toolName = tool === "follow-up-calculator" ? "Enquiry follow-up calculator" : tools.find(item => item.slug === tool)?.title;
+  const context = toolName || consultingServices.find(item => item.slug === focus)?.name;
   const selectedPackage = getBusinessPackage(packageId);
   const discussion = selectedPackage && packageCall[selectedPackage.id];
   const isCrm = selectedPackage?.id === "crm-automation";
@@ -45,18 +49,19 @@ export default async function BookCallPage({ searchParams }: { searchParams: Pro
   return <div className="rebuild-page local-page call-page">
     <header className="call-page-heading">
       <p className="local-location">{selectedPackage?.name || <EditorText editorId="rebuild.app.website.book.a.call.page.tsx.text.e87875779ea2" tag="p" value="A useful first conversation" />}</p>
-      <h1><EditorText editorId="rebuild.app.website.book.a.call.page.tsx.text.f7d0980dce5c" tag="h1" identity={selectedPackage?.id || "general"} value={isCrm ? "Request a free CRM callback." : selectedPackage ? "Request a free callback." : "Book a free call."} /></h1>
+      <h1><EditorText editorId="rebuild.app.website.book.a.call.page.tsx.text.f7d0980dce5c" tag="h1" identity={selectedPackage?.id || "general"} value={isCrm ? "Request a free CRM callback." : selectedPackage ? "Request a free callback." : "Request a free discovery call."} /></h1>
       <p>{isCrm
         ? <EditorText editorId="rebuild.app.website.book.a.call.page.tsx.text.158e23fa8168" identity="crm-automation" tag="p" value="Leave your number and we’ll get in touch to arrange a free 15-minute call about one process your team wants to improve." />
         : <EditorText editorId="rebuild.app.website.book.a.call.page.tsx.text.158e23fa8168" tag="p" value="15 minutes to work out your next step. Leave your number and we’ll get in touch to confirm a time." />}</p>
     </header>
+    {toolName && <p className="call-help">We’ll see the tool name, {toolName}. Your answers and results stay in your browser.</p>}
     {discussion && !isCrm && <details className="call-discussion">
       <summary>What we’ll cover · {discussion.title}</summary>
       <p>{discussion.prompt}</p>
       <p>{discussion.detail}</p>
       <Link href={discussion.href} className="rebuild-text-link">{discussion.link}</Link>
     </details>}
-    <div className="call-page-layout"><div>{calendar && !selectedPackage && <BookingCalendar url={calendar} />}<LocalRequestForm key={`${selectedPackage?.id || "general"}:${service || "not-sure"}`} kind="call" initialService={selectedPackage?.service || (validService(service) ? service : "not-sure")} initialPackage={selectedPackage?.id} initialNow={initialNow} /></div>
+    <div className="call-page-layout"><div>{calendar && !selectedPackage && <BookingCalendar url={calendar} />}<LocalRequestForm contextName={context} key={`${context || ""}:${selectedPackage?.id || "general"}:${service || "not-sure"}`} kind="call" initialService={selectedPackage?.service || (validService(service) ? service : "not-sure")} initialPackage={selectedPackage?.id} initialNow={initialNow} /></div>
       <aside className="call-page-aside" aria-label="About your free call">
         {isCrm && discussion ? <div className="crm-callback-agenda">
           <h2>What we’ll cover</h2>

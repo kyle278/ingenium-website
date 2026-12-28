@@ -24,6 +24,7 @@ import "./forms.css";
 import "./packages.css";
 import "./crm.css";
 import "./home.css";
+import "./consulting.css";
 
 const manropeDisplay = Manrope({
   subsets: ["latin"],

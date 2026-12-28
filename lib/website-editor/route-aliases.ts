@@ -8,7 +8,6 @@ export const editorRouteAliases: Record<string, string> = {
   "/crm": "/crm-automation",
   "/connected": "/business-growth",
   "/pricing": "/packages",
-  "/services": "/packages",
   "/projects": "/results",
   "/how-we-work": "/how-it-works",
   "/contact": "/book-a-call",

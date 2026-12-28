@@ -11,19 +11,19 @@ import { PackagePrice } from "./PackagePricing";
 
 type Step = "need" | "timing" | "details" | "consent";
 const topics = [
-  { value: "website", title: "Starter Website", icon: Globe2 },
+  { value: "website", title: "My website", icon: Globe2 },
   { value: "crm", title: "CRM & Automation", icon: MessageCircle },
-  { value: "connected", title: "Business Growth", icon: Layers3 },
+  { value: "connected", title: "Enquiries and follow-up", icon: Layers3 },
   { value: "ecommerce", title: "An online shop", icon: ShoppingBag },
-  { value: "not-sure", title: "Help deciding", icon: CircleHelp },
+  { value: "not-sure", title: "Advice or something else", icon: CircleHelp },
 ] as const;
 const headings: Record<Step, string> = { need: "What can we help with?", timing: "When can we call you?", details: "Where can we reach you?", consent: "A quick privacy check." };
 const windows = [{ value: "", title: "Flexible", detail: "Any time" }, { value: "morning", title: "Morning", detail: "9am–12pm" }, { value: "afternoon", title: "Afternoon", detail: "12pm–5pm" }];
 
-export default function CallRequestJourney({ initialService = "not-sure", initialPackage, initialNow = 0 }: { initialService?: string; initialPackage?: string; initialNow?: number }) {
+export default function CallRequestJourney({ contextName, initialService = "not-sure", initialPackage, initialNow = 0 }: { contextName?: string; initialService?: string; initialPackage?: string; initialNow?: number }) {
   const initialOffer = getBusinessPackage(initialPackage);
   const prefilledService = initialOffer?.service || (validService(initialService) ? initialService : "not-sure");
-  const initialStep = initialOffer || prefilledService !== "not-sure" ? "timing" : "need";
+  const initialStep = contextName || initialOffer || prefilledService !== "not-sure" ? "timing" : "need";
   const [step, setStep] = useState<Step>(initialStep);
   const [service, setService] = useState(prefilledService);
   const [selectedPackage, setSelectedPackage] = useState(initialOffer);
@@ -77,7 +77,7 @@ export default function CallRequestJourney({ initialService = "not-sure", initia
   function choose(value: typeof prefilledService, detail: number) {
     if (detail > 1 || activeStep.current !== "need") return;
     setService(value);
-    setSelectedPackage(businessPackages.find(item => item.service === value));
+    setSelectedPackage(initialOffer ? businessPackages.find(item => item.service === value) : undefined);
     move("need", "timing");
   }
   function update(key: keyof typeof answers, value: string) { setAnswers(current => ({ ...current, [key]: value })); }
@@ -101,7 +101,7 @@ export default function CallRequestJourney({ initialService = "not-sure", initia
       name: `${fields.first_name} ${fields.last_name}`,
     });
     if (selectedPackage && selectedPackage.service === service) { fields.package_interest = selectedPackage.name; fields.package_id = selectedPackage.id; }
-    fields.message = `Free 15-minute call request. Please call ${fields.phone}. Help with: ${service}. Package interest: ${fields.package_interest || "help deciding"}. Preferred date: ${fields.preferred_date || "flexible"}; time: ${fields.preferred_time || "flexible"} (Europe/Dublin). ${fields.notes || ""}`;
+    fields.message = `Free 15-minute call request. ${contextName ? "Discuss: " + contextName + ". " : ""}Please call ${fields.phone}. Help with: ${service}. ${fields.package_interest ? "Package interest: " + fields.package_interest + ". " : ""}Preferred date: ${fields.preferred_date || "flexible"}; time: ${fields.preferred_time || "flexible"} (Europe/Dublin). ${fields.notes || ""}`;
     requestId.current ||= enquiryRequestId("free-call");
     const payload = { request_id: requestId.current, form_slug: "contact", fields, tracking: enquiryTracking() };
     const invalid = validateEnquiry(payload);
@@ -133,10 +133,11 @@ export default function CallRequestJourney({ initialService = "not-sure", initia
       <div key={step} className={`call-screen call-screen-${direction}`}>
         <div className="call-heading"><h2 id="call-question" ref={headingRef} tabIndex={-1}>{headings[step]}</h2><p>{step === "need" ? "Choose one to continue. Your phone number lets us arrange the call." : step === "timing" ? "Choose a preference or continue. We’ll contact you to agree a time for your free 15-minute call." : step === "details" ? "Enter your name and phone number. You can also leave a note about what you’d like to discuss." : "Choose your preferences, then send your request."}</p></div>
 
+        {contextName && <p className="call-help">For discussion: {contextName}</p>}
         {step === "need" && <><div className="call-topics" role="group" aria-labelledby="call-question">{topics.map(({ value, title, icon: Icon }) => <button type="button" className="call-topic" key={value} onClick={event => choose(value, event.detail)}><Icon size={21} aria-hidden="true" /><span>{title}</span><ArrowRight size={17} aria-hidden="true" /></button>)}</div>{hasNavigated.current && <div className="call-saved"><span>Saved: {topic.title}</span><button type="button" onClick={() => move("need", "timing")}>Continue with this <ArrowRight size={16} aria-hidden="true" /></button></div>}</>}
 
         {step === "timing" && <>
-          <div className="call-topic-summary"><div><span>Your call is about</span><strong>{selectedPackage?.name || topic.title}</strong></div><button type="button" className="call-edit" onClick={() => move("timing", "need", true)}>Change<span className="sr-only"> topic</span></button></div>
+          <div className="call-topic-summary"><div><span>Your call is about</span><strong>{selectedPackage?.name || (contextName && service === "not-sure" ? "Free discovery call" : topic.title)}</strong></div><button type="button" className="call-edit" onClick={() => move("timing", "need", true)}>Change<span className="sr-only"> topic</span></button></div>
           <div className="call-field"><label htmlFor="call-date">Preferred day <span>(optional)</span></label><input id="call-date" name="preferred_date" type="date" min={today || undefined} value={answers.preferred_date} onChange={event => update("preferred_date", event.target.value)} /><small>Leave blank if any day works.</small></div>
           <fieldset className="call-windows"><legend>Best time <span>(optional)</span></legend><div>{windows.map(({ value, title, detail }) => <label key={title} className={answers.preferred_time === value ? "is-selected" : ""}><input name="preferred_time" type="radio" value={value} checked={answers.preferred_time === value} onChange={event => update("preferred_time", event.target.value)} /><strong>{title}</strong><span>{detail}</span></label>)}</div></fieldset>
           <p className="call-help">Times are in Ireland (Europe/Dublin).</p>

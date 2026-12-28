@@ -21,13 +21,13 @@ export interface TeamMemberRecord {
 export const teamMembers: TeamMemberRecord[] = [
   {
     name: "Kyle Redmond",
-    role: "Founder / Head of Delivery",
+    role: "Founder, Ingenium",
     email: "kyle@ingeniumconsulting.net",
     linkedinUrl: "https://www.linkedin.com/in/kyle-redmond-2020/",
-    category: "Founder / Head of Delivery",
+    category: "Founder, Ingenium",
     accent: "from-[rgba(0,87,191,0.18)] via-white to-[rgba(0,103,102,0.14)]",
     summary:
-      "Kyle leads delivery architecture, product implementation, and the technical decisions that keep websites, CRM, and automation working as one operating system.",
+      "Previously Lead Solutions Consultant at MarCloud and Salesforce Consultant at Tether, Kyle helps businesses track enquiries, manage quotes and follow up with customers.",
     focus: ["Web design", "CRM development", "Automation and AI design"],
     image: kyleHeadshot,
   },

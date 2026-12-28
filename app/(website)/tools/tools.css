@@ -885,3 +885,8 @@
     overflow: visible;
   }
 }
+
+.bt-advice { margin-top: 1.5rem; border-top: 1px solid #d3dfe5; padding-top: 1rem; }
+.bt-advice p { font-size: .94rem; line-height: 1.55; margin: .5rem 0; }
+.bt-advice .bt-consult { display: inline-flex; justify-content: flex-start; margin-top: .5rem; font-weight: 650; }
+@media print { .bt-advice { display: none; } }

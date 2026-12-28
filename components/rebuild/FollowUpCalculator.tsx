@@ -49,8 +49,8 @@ export default function FollowUpCalculator() {
         <p className={styles.monthly}>About <strong>{jobs.format(result.monthlyJobs)} jobs a month</strong>, or <strong>{currency.format(result.monthlyValue)}</strong> in monthly work.</p>
       </div>
       <p className={styles.caveat}>This is potential job value exposed to slow replies, not confirmed lost revenue or profit. Some customers may still book. Faster follow-up does not guarantee you will win this work.</p>
-      <Link href="/book-a-call?service=crm&package=crm-automation" className="rebuild-button">Talk through my numbers<ArrowUpRight size={17} aria-hidden="true" /></Link>
-      <p className={styles.help}>Free 15-minute call. Your calculator inputs stay in this page and are not sent with your booking.</p>
+      <Link href="/book-a-call?tool=follow-up-calculator" className="rebuild-button">Request a call about my estimate<ArrowUpRight size={17} aria-hidden="true" /></Link>
+      <p className={styles.help}>We’ll contact you to agree a time for a free 15-minute call. Only the calculator name carries over to the form.</p>
       <div className={styles.formula}>
         <h3>How it’s calculated</h3>
         <p>Monthly enquiries × slow-reply share × expected win rate × average job value × 12.</p>

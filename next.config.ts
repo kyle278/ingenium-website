@@ -11,7 +11,6 @@ const nextConfig: NextConfig = {
       { source: "/crm", destination: "/crm-automation", permanent: true },
       { source: "/connected", destination: "/business-growth", permanent: true },
       { source: "/pricing", destination: "/packages", permanent: true },
-      { source: "/services", destination: "/packages", permanent: true },
       { source: "/projects", destination: "/results", permanent: true },
       { source: "/how-we-work", destination: "/how-it-works", permanent: true },
       { source: "/contact", destination: "/book-a-call", permanent: true },

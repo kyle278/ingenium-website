@@ -38,8 +38,8 @@ export default function ToolGuide({ tool }: { tool: Tool }) {
           stay in your browser. You can print your results or save them as a PDF
           without signing up.
         </p>
-        <Link href={tool.service}>
-          {tool.service === "/book-a-call" ? "Book a free call" : tool.service === "/crm-automation" ? "Explore CRM and automation" : "Explore business growth services"}{" "}
+        <Link href={`/book-a-call?tool=${tool.slug}`}>
+          Request a free call about {tool.title}{" "}
           →
         </Link>
       </section>

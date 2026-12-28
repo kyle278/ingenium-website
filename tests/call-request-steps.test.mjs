@@ -55,7 +55,7 @@ test('a choice advances once; timing and details wait for explicit valid Continu
   const view = mount();
   assert.equal(view.heading(), 'What can we help with?');
   assert.equal(view.find(node => node.props?.name === 'email'), undefined);
-  const choose = view.button('Starter Website').props.onClick;
+  const choose = view.button('My website').props.onClick;
   choose({ detail: 1 }); choose({ detail: 1 });
   assert.equal(view.heading(), 'When can we call you?');
   await view.submit(false);
@@ -72,7 +72,7 @@ test('a choice advances once; timing and details wait for explicit valid Continu
 test('all routes require affirmative privacy; optional marketing is independent', async () => {
   for (const service of ['website', 'crm', 'connected', 'ecommerce', 'not-sure']) {
     const view = mount({ initialService: service });
-    if (service === 'not-sure') view.click('Help deciding');
+    if (service === 'not-sure') view.click('Advice or something else');
     await view.details();
     assert.equal(view.heading(), 'A quick privacy check.');
     assert.equal(view.find(node => node.props?.name === 'privacy_consent').props.checked, false);
@@ -126,7 +126,7 @@ test('package routes retain the correct offer and compatible topic changes keep 
   for (const offer of packages.businessPackages) {
     const view = mount({ initialPackage: offer.id });
     view.click('Change topic');
-    view.click(offer.service === 'website' ? 'Starter Website' : offer.service === 'crm' ? 'CRM & Automation' : 'Business Growth');
+    view.click(offer.service === 'website' ? 'My website' : offer.service === 'crm' ? 'CRM & Automation' : 'Enquiries and follow-up');
     await view.details();
     view.change('privacy_consent', true); await view.submit();
     assert.equal(view.sent[0].fields.package_interest, offer.name);
@@ -195,4 +195,27 @@ test('declining marketing discards an invalid opt-in address and keeps a phone-o
   assert.equal(view.sent[0].fields.email, '');
   assert.equal(view.sent[0].fields.marketing_consent, 'false');
   assert.equal(view.sent[0].fields.marketing_email, undefined);
+});
+
+test('consultations carry a tool name without requiring a package or opting into marketing', async () => {
+  const view = mount({ contextName: 'Marketing ROI Calculator' });
+  assert.equal(view.heading(), 'When can we call you?');
+  await view.details();
+  view.change('privacy_consent', true);
+  await view.submit();
+  const fields = view.sent[0].fields;
+  assert.match(fields.message, /Discuss: Marketing ROI Calculator/);
+  assert.equal(fields.package_id, undefined);
+  assert.equal(fields.package_interest, undefined);
+  assert.equal(fields.marketing_consent, 'false');
+});
+
+test('general website enquiries do not select a priced offer', async () => {
+  const view = mount();
+  view.click('My website');
+  await view.details();
+  view.change('privacy_consent', true);
+  await view.submit();
+  assert.equal(view.sent[0].fields.service, 'website');
+  assert.equal(view.sent[0].fields.package_id, undefined);
 });

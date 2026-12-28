@@ -1,0 +1,42 @@
+export const consultingServices = [
+  {
+    slug: "websites", name: "Websites & enquiries", short: "Help customers find the right service and ask for a quote.",
+    headline: "Make the next step easy for your customers.",
+    intro: "We build and improve websites for Irish businesses. Start with the questions customers ask on the phone and give them a clear way to get in touch.",
+    problems: ["Customers ring to ask which services you offer.", "You have to chase missing details before you can price a job.", "It’s unclear who receives website enquiries."],
+    deliverables: ["A plan for pages, content and customer journeys", "Mobile layouts for your services and work", "An enquiry form with an agreed recipient", "Checks from form submission to first reply"],
+    outcome: "Walk through a real enquiry with your team before launch. A shared inbox may be enough, or we can connect your existing CRM.",
+  },
+  {
+    slug: "marketing-automation", name: "Marketing automation", short: "Follow up with interested customers and see which campaigns lead to work.",
+    headline: "See which campaigns lead to a conversation.",
+    intro: "We trace a campaign from the first click to a sales conversation. We can work with your existing email platform or advise on Salesforce and Marketing Cloud Account Engagement (Pardot).",
+    problems: ["You can count clicks but struggle to connect them to sales.", "Sales and marketing disagree about when to follow up.", "Campaigns rely on manual exports."],
+    deliverables: ["Campaign tracking and source fields", "Consent, suppression and handover checks", "Follow-up sequences with clear stop rules", "Reporting from enquiry to agreed work"],
+    outcome: "Your team can check which campaign an enquiry came from, who should respond and when automated messages should stop.",
+  },
+  {
+    slug: "digital-strategy", name: "Discovery & process improvement", short: "Map who does what and find where work gets held up.",
+    headline: "A clear decision before a major investment.",
+    intro: "Bring your people, processes and systems into the same conversation. We uncover what is getting in the way and turn it into a practical plan for change.",
+    problems: ["Teams describe the same process differently.", "A systems investment needs a stronger business case.", "You need to decide what to improve, integrate or replace."],
+    deliverables: ["Current-state process and systems map", "Stakeholder requirements and priorities", "Future-state process and ownership", "Platform suitability and integration assessment", "Phased roadmap, dependencies and investment assumptions", "Acceptance and adoption plan"],
+    outcome: "A delivery-ready direction your stakeholders can understand and review. The right next step may be process change, improving existing systems or a scoped implementation.",
+  },
+  {
+    slug: "crm-implementation", name: "CRM & systems implementation", short: "Give each enquiry an owner, a quote status and a follow-up date.",
+    headline: "From agreed requirements to everyday use.",
+    intro: "We help you track enquiries, quotes and renewals in a shared system. We can improve your existing Salesforce setup or help you choose a CRM that fits the way you work.",
+    problems: ["Customer information is scattered across tools and teams.", "Sales handovers create avoidable work for operations.", "A new system needs careful migration, integration and rollout."],
+    deliverables: ["Solution architecture and a defined delivery scope", "Agreed configuration and workflow automation", "Data mapping, migration and reconciliation", "Scoped integrations and exception handling", "User acceptance testing and deployment planning", "Role-based training, documentation and handover"],
+    outcome: "A working process with clear ownership, observable acceptance criteria and a handover your team can use. Glyde is our preferred platform where it meets the requirements; its subscription is separate from consulting.",
+  },
+  {
+    slug: "ongoing-consultancy", name: "Ongoing consultancy", short: "Keep improving as your business changes.",
+    headline: "Get help with the decisions that come after launch.",
+    intro: "Get regular advice on your website, Salesforce, Pardot or other business systems. Bring a reporting question, a recurring manual task or a change your team needs help rolling out.",
+    problems: ["Useful improvements never make it out of the backlog.", "Your team needs experienced advice without a full-time hire.", "Processes and reporting need to evolve as the business grows."],
+    deliverables: ["An agreed improvement backlog and priorities", "Regular operational and systems reviews", "Configuration work within the agreed scope", "Adoption, reporting and workflow guidance", "Quarterly roadmap and stakeholder review", "A clear record of changes, decisions and next actions"],
+    outcome: "Visible progress against agreed priorities. Monthly and quarterly arrangements define the supported systems, capacity, review cadence and response expectations. Larger changes receive a separate scope.",
+  },
+] as const;

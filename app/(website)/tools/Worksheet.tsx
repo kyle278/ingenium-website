@@ -1,4 +1,5 @@
 "use client";
+import ConsultationLink from "./ConsultationLink";
 import { useState } from "react";
 import type { Tool } from "@/lib/business-tools";
 import { worksheet } from "@/lib/tool-worksheets";
@@ -237,6 +238,7 @@ export default function Worksheet({ tool }: { tool: Tool }) {
                 <button className="bt-primary" onClick={() => window.print()}>
                   Print or save PDF
                 </button>
+                <ConsultationLink tool={tool} />
               </>
             )}
           </div>

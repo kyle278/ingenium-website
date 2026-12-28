@@ -20,7 +20,7 @@ export default function TeamGrid() {
             </EditorLink>
           )}
           <p className="rebuild-kicker"><EditorText identity={member.name} editorId="r97e1e2b888-u8" tag="p" value={member.role} /></p>
-          <p><EditorText identity={member.name} editorId="r97e1e2b888-v4" tag="p" value={member.name === "Kyle Redmond" ? "Kyle leads technical delivery, website development and CRM implementation." : member.name === "Clayton Long" ? "Clayton handles project conversations, commercial fit and the scope of work." : "Sophie leads visual design across brand, layout and presentation."} /></p>
+          <p><EditorText identity={member.name} editorId="r97e1e2b888-v4" tag="p" value={member.name === "Kyle Redmond" ? member.summary : member.name === "Clayton Long" ? "Clayton handles project conversations, commercial fit and the scope of work." : "Sophie leads visual design across brand, layout and presentation."} /></p>
           <p><EditorText identity={member.name} editorId="r97e1e2b888-13u" tag="p" value={member.focus.join(" · ")} /></p>
           <p><EditorLink identity={member.name} editorId="r97e1e2b888-153" className="rebuild-text-link" href={`mailto:${member.email}`}><EditorText identity={member.name} editorId="r97e1e2b888-16w" tag="a" value={"Email "} /><EditorText identity={member.name} editorId="r97e1e2b888-172" tag="a" value={member.name.split(" ")[0]} /></EditorLink><EditorText identity={member.name} editorId="r97e1e2b888-17x" tag="p" value={" · "} /><EditorLink identity={member.name} editorId="r97e1e2b888-184" className="rebuild-text-link" href={member.linkedinUrl} target="_blank" rel="noopener noreferrer"><EditorText identity={member.name} editorId="r97e1e2b888-1ax" tag="a" value={"LinkedIn"} /></EditorLink></p>
         </article>

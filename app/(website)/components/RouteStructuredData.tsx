@@ -138,7 +138,7 @@ function buildOrganizationSchema(): JsonLd {
     areaServed: ["Ireland"],
     sameAs: [...ORGANIZATION_SAME_AS],
     description:
-      "Ingenium Digital Consulting provides business websites, CRM implementation and website + CRM projects.",
+      "Ingenium Consulting provides website design, process mapping, CRM implementation, marketing automation and ongoing digital advice.",
   };
 }
 

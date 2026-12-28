@@ -1,3 +1,4 @@
+import { consultingServices } from "@/lib/consulting";
 import { tools } from "@/lib/business-tools";
 import { guides } from "@/lib/tool-guides";
 import type { Metadata } from "next";
@@ -37,7 +38,7 @@ export const ORGANIZATION_SAME_AS = [
 ] as const;
 export const SITE_URL = resolveSiteUrl();
 export const DEFAULT_DESCRIPTION =
-  "Business growth and automation for Irish businesses. Professional websites, organised enquiries and practical CRM workflows. Based in Carlow.";
+  "Digital consultancy for Irish businesses. Websites, process mapping, CRM and marketing automation. Based in Carlow.";
 export const DEFAULT_SOCIAL_IMAGE = `${SITE_URL}/opengraph-image`;
 
 export const keywordClusters = {
@@ -401,6 +402,20 @@ for (const tool of tools) {
     socialImage: "/tools/previews/" + tool.slug + ".png",
     keywords: [tool.title, tool.category],
   };
+}
+const consultingPages: Record<string, [string, string]> = {
+  "/": ["Digital Consultancy, Websites & CRM | Ingenium Consulting", "Based in Carlow, we help Irish businesses improve websites, track enquiries, follow up on quotes and make better use of CRM and marketing automation."],
+  "/services": ["Digital Consultancy Services | Ingenium Consulting", "Website design, process mapping, CRM implementation, marketing automation and ongoing Salesforce and Pardot advice."],
+  "/resources": ["Free Business Resources | Ingenium Consulting", "Find practical guides, calculators, worksheets and examples for quote follow-up, manual admin, slow replies and marketing ROI."],
+  "/ebooks": ["Free Ebooks & Checklists | Ingenium Consulting", "Download practical PDFs on quote follow-up, lead scoring, automation, implementation and Pardot."],
+  "/attribution": ["Attribution Policy | Ingenium Consulting", "How to credit Ingenium Consulting when citing a guide, tool or worksheet."],
+  "/book-a-call": ["Request a Free Discovery Call | Ingenium Consulting", "Leave your number and we’ll contact you to arrange a free 15-minute discovery call about your website, enquiries or business processes."],
+};
+for (const service of consultingServices) {
+  consultingPages["/services/" + service.slug] = [service.name + " | Ingenium Consulting", service.short + " " + service.headline];
+}
+for (const [path, [title, description]] of Object.entries(consultingPages)) {
+  pageSeo[path] = { path, title, description, keywords: ["Ingenium Consulting", "digital consultancy Ireland"] };
 }
 export const PAGE_SEO = pageSeo;
 

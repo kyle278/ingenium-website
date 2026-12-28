@@ -1,3 +1,4 @@
+import QuoteMessage from "./QuoteMessage";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { buildMetadata, pageSeo } from "@/lib/seo";
@@ -23,6 +24,7 @@ export default function QuoteFollowUpGuide() {
       <ol className="quote-follow-up-checks">
         {checks.map(check => <li key={check.title}><h3>{check.title}</h3><p>{check.detail}</p></li>)}
       </ol>
+      <p>Still waiting to send the first reply? <Link href="/blog/how-quickly-should-i-reply-to-a-quote-request" className="rebuild-text-link">How quickly should I reply to a quote request?</Link></p>
       <div className="quote-review-actions">
         <a className="rebuild-button-secondary" href="/resources/quote-follow-up-review.csv" download>Download the five-enquiry worksheet<ArrowUpRight size={17} aria-hidden="true" /></a>
         <p className="core-small">A CSV you can open in your spreadsheet and use with the person who handles enquiries.</p>
@@ -37,6 +39,7 @@ export default function QuoteFollowUpGuide() {
         </dl>
       </div>
     </section>
+    <QuoteMessage />
     <section className="core-section core-close">
       <div>
         <h2>Choose what to fix first.</h2>

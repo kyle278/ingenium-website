@@ -219,8 +219,8 @@ export const pageSeo: Record<string, PageSeoConfig> = {
     keywords: ["implementation methodology", "website crm implementation", ...keywordClusters.platform],
   },
   "/case-studies": {
-    title: "Legacy Case Studies Redirect | Ingenium",
-    description: "Legacy case studies hub redirecting to the canonical projects library.",
+    title: "Sample Case Studies | Ingenium Consulting",
+    description: "Explore fictional case studies on joinery quotes, duplicate trade orders and survey appointments.",
     path: "/case-studies",
     keywords: [...keywordClusters.proof],
     pageType: "CollectionPage",

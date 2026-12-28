@@ -1,3 +1,4 @@
+import { LibraryGrid, LibraryHeader, ResourceCard } from "@/components/consulting/ResourceLibrary";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -162,14 +163,8 @@ export default async function BlogPage({ params, searchParams }: Props) {
   const list = data.list!,
     page = data.page || 1;
   return (
-    <div className="blog-home" data-blog-generation={list.generation}>
-      <header className="blog-intro">
-        <p className="blog-section-label">Ideas from Ingenium</p>
-        <h1>{data.title}</h1>
-        <p>
-          {data.description ||
-            "Practical ideas for better websites, clearer customer journeys and more organised follow-up."}
-        </p>
+    <div className="consult-page" data-blog-generation={list.generation}>
+      <LibraryHeader active="/blog" title={data.title} search={
         <form action="/blog/search" className="blog-search" role="search">
           <label className="sr-only" htmlFor="blog-search">
             Search articles
@@ -185,54 +180,20 @@ export default async function BlogPage({ params, searchParams }: Props) {
           />
           <button type="submit">Search</button>
         </form>
-      </header>
-      <section className="blog-post-grid" aria-label="Articles">
+      }>
+        {data.description || "Practical ideas for better websites, clearer customer journeys and more organised follow-up."}
+      </LibraryHeader>
+      <LibraryGrid>
         {list.posts.map((p: Summary) => {
           const image = p.cover_media_id && p.media[p.cover_media_id];
-          return (
-            <article key={p.id} className="blog-post-card">
-              {image && (
-                <Link href={`/blog/${p.slug}`} aria-label={p.title}>
-                  <img
-                    src={image.url}
-                    width={image.width}
-                    height={image.height}
-                    alt={p.cover_alt || image.alt || p.title}
-                    loading="lazy"
-                  />
-                </Link>
-              )}
-              <div className="blog-card-content">
-                {p.categories[0] && (
-                  <Link
-                    className="blog-category"
-                    href={`/blog/category/${p.categories[0].slug}`}
-                  >
-                    {p.categories[0].name}
-                  </Link>
-                )}
-                <h2>
-                  <Link href={`/blog/${p.slug}`}>{p.title}</Link>
-                </h2>
-                <p>{p.excerpt}</p>
-                <div className="blog-card-footer">
-                  <span>{p.authors.map((a) => a.name).join(", ")}</span>
-                  <time dateTime={p.published_at}>
-                    {new Date(p.published_at).toLocaleDateString("en-IE", {
-                      day: "numeric",
-                      month: "short",
-                      year: "numeric",
-                    })}
-                  </time>
-                </div>
-                <Link className="blog-read-link" href={`/blog/${p.slug}`}>
-                  Read article <span aria-hidden="true">↗</span>
-                </Link>
-              </div>
-            </article>
-          );
+          const category = p.categories[0];
+          return <ResourceCard key={p.id} title={p.title} summary={p.excerpt} action="Read article"
+            href={"/blog/"+p.slug} image={image ? image.url : undefined} alt={p.cover_alt || (image ? image.alt : "") || ""}
+            label={category ? <Link href={"/blog/category/"+category.slug}>{category.name}</Link> : "Article"}
+            meta={<><span>{p.authors.map(a => a.name).join(", ")}</span>
+              <time dateTime={p.published_at}>{new Date(p.published_at).toLocaleDateString("en-IE", {day:"numeric",month:"short",year:"numeric"})}</time></>} />;
         })}
-      </section>
+      </LibraryGrid>
       {!list.posts.length && (
         <div className="blog-empty">
           <h2>

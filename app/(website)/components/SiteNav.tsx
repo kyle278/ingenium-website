@@ -19,7 +19,7 @@ const menus = {
     ["/blog", "Blog & guides"],
     ["/tools", "Free tools"],
     ["/ebooks", "Ebooks & checklists"],
-    ["/results", "Case studies & our work"],
+    ["/case-studies", "Case studies"],
   ],
 };
 type MenuName = keyof typeof menus;

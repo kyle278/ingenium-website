@@ -163,7 +163,7 @@ export default function Worksheet({ tool }: { tool: Tool }) {
           Example scenario • Replace the sample values with your own.
         </p>
       )}
-      <div className="bt-dashboard">
+      <div className="bt-grid bt-dashboard">
         <section className="bt-panel bt-copy">
           {guided && (
             <div className="bt-progress">
@@ -191,16 +191,18 @@ export default function Worksheet({ tool }: { tool: Tool }) {
                 disabled={
                   !values[step].trim() && !labels[step].includes("optional")
                 }
-                onClick={() =>
-                  step + 1 < labels.length ? move(step + 1) : guide(false)
-                }
+                onClick={() => {
+                  if (step + 1 < labels.length) return move(step + 1);
+                  guide(false);
+                  requestAnimationFrame(() => document.querySelector<HTMLElement>(".bt-sheet-results")?.focus());
+                }}
               >
                 {step + 1 === labels.length ? "View results" : "Continue"}
               </button>
             </div>
           )}
         </section>
-        <section className="bt-panel bt-sheet-results">
+        <section tabIndex={-1} aria-label="Results" className="bt-panel bt-sheet-results">
           <div className={"bt-art bt-result art-" + tool.art}>
             <strong>{guided ? "How it works" : "Your results"}</strong>
           </div>

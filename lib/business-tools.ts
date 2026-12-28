@@ -515,7 +515,7 @@ const calculators: Tool[] = [
   {
     slug: "manual-data-entry-cost-calculator",
     title: "Manual Data Entry Cost Calculator",
-    category: categories[4],
+    category: categories[3],
     art: 11,
     description:
       "Estimate annual data entry effort and the value of time you could recover.",

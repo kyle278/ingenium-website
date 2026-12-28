@@ -50,7 +50,7 @@ const routeLabelMap: Record<string, string> = {
   "/privacy": "Privacy",
   "/support": "Support",
   "/implementation-methodology": "Implementation Methodology",
-  "/case-studies": "Projects",
+  "/case-studies": "Case studies",
   "/implementation": "Implementation",
   "/projects": "Projects",
   "/about": "About",

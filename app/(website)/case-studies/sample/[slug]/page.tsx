@@ -2,7 +2,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { LibraryHeader } from "@/components/consulting/ResourceLibrary";
 import styles from "@/components/consulting/library.module.css";
-import { examples } from "../examples";
+import { examples } from "../../examples";
 
 type Props = {params:Promise<{slug:string}>};
 export function generateStaticParams() { return examples.map(({slug}) => ({slug})); }
@@ -29,3 +29,4 @@ export default async function Example(props:Props) {
     </div>
   </article>;
 }
+

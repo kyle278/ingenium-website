@@ -6,6 +6,7 @@ node_modules
 video
 campaign
 invoices
-automations
+/automations/
+!app/(website)/automations/page.tsx
 audits
 *.log

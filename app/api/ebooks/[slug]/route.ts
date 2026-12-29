@@ -45,20 +45,42 @@ export async function POST(request:Request,{params}:{params:Promise<{slug:string
   tracking.submission_url = origin+"/ebooks/"+slug;
   const fields = {
     first_name:first, name:first, email, company, ebook_title:guide.title, ebook_slug:slug,
-    marketing_consent:String(text("marketing_consent")==="true"),
+    // An unchecked optional opt-in leaves the reader’s existing subscription unchanged.
+    ...(text("marketing_consent")==="true" ? {marketing_consent:"true"} : {}),
+    marketing_opt_in:text("marketing_consent")==="true" ? "selected" : "not_selected",
     marketing_consent_text:emailChoice, consent_captured_at:new Date().toISOString(),
     consent_version:"ebook-v1", consent_text_snapshot:downloadNotice
   };
 
   try {
     const file = await readFile(path.join(process.cwd(),"private","ebooks",guide.slug+".pdf"));
+    const requestId = randomUUID();
+    const payload = JSON.stringify({site_id:PORTAL_SITE_ID,form_slug:"ebook-"+slug,fields,tracking,
+      metadata:{website_request_id:requestId,ebook_slug:slug,consent_captured_at:fields.consent_captured_at}});
     const response = await fetch(PORTAL_FORM_SUBMIT_ENDPOINT,{
       method:"POST", headers:{"Content-Type":"application/json",Origin:origin},
-      body:JSON.stringify({site_id:PORTAL_SITE_ID,form_slug:"ebook-"+slug,fields,tracking,
-        metadata:{website_request_id:randomUUID(),ebook_slug:slug,consent_captured_at:fields.consent_captured_at}}),
-      signal:AbortSignal.timeout(20000)
+      body:payload, signal:AbortSignal.timeout(16000)
     });
-    if (!response.ok || !acceptedReceipt(await response.json())) return failure(502);
+    const receipt = await response.json().catch(() => null);
+    // This specific Studio exception rolls back the entire insert. Never retry
+    // an ambiguous receipt or a form rejected for validation or permissions.
+    if (response.status === 500 && receipt?.error === "Idempotency key reused with different event") {
+      const base = process.env.PORTAL_SUPABASE_URL?.trim().replace(/\/$/,"");
+      const key = process.env.PORTAL_SUPABASE_SERVICE_ROLE_KEY?.trim();
+      if (!base || !key) return failure(503);
+      const stored = await fetch(base+"/storage/v1/object/ingenium-ebook-requests/"+slug+"/"+requestId+".json",{
+        method:"POST", headers:{"Content-Type":"application/json",apikey:key,Authorization:"Bearer "+key},
+        body:payload,signal:AbortSignal.timeout(7000),redirect:"error"
+      });
+      if (!stored.ok) {
+        console.error("Ebook queue unavailable", stored.status);
+        return failure(503);
+      }
+      console.warn("Ebook request pending Portal sync",slug,requestId);
+    } else if (!response.ok || !acceptedReceipt(receipt)) {
+      console.error("Ebook submission not confirmed",response.status);
+      return failure(503);
+    }
     return new Response(new Uint8Array(file),{headers:{
       "Content-Type":"application/pdf", "Content-Disposition":'attachment; filename="'+slug+'.pdf"',
       "Cache-Control":"private, no-store", "X-Robots-Tag":"noindex"

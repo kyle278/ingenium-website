@@ -15,8 +15,8 @@ const growth = getBusinessPackage("business-growth")!;
 const starter = getBusinessPackage("starter-website")!;
 const offers = [crm, growth, starter];
 const crmScope = {
-  "crm-automation": { system: "Configured Ingenium Portal CRM", pipeline: "One", import: "One cleaned dataset; record limit agreed" },
-  "business-growth": { system: "Basic Ingenium Portal CRM", pipeline: "One", import: "Major migrations excluded" },
+  "crm-automation": { system: "Configured Glyde CRM", pipeline: "One", import: "One cleaned dataset; record limit agreed" },
+  "business-growth": { system: "Basic Glyde CRM", pipeline: "One", import: "Major migrations excluded" },
   "starter-website": { system: "Not included", pipeline: "Not included", import: "Not included" },
 } as const;
 
@@ -38,9 +38,28 @@ export default async function PackagesPage() {
   const now = await packageRequestTime();
   return <EditorFlow containerId="core-packages.v2.compare.flow" className="core-packages-page">
     <EditorSection editorId="core-packages.v2.compare.hero" className="core-comparison-hero" aria-labelledby="packages-title">
-      <p className="brand-eyebrow">CRM, enquiry management and websites</p>
-      <h1 id="packages-title"><EditorText editorId="core-packages.v2.compare.headline" tag="h1" value="Start with what your team needs to fix." /></h1>
-      <p className="rebuild-lead">For established teams, start with CRM and follow-up around the tools you already use. If your website also needs work, Business Growth combines a new site with enquiry management. Starter is for businesses buying their first site.</p>
+      <p className="brand-eyebrow">Engagements &amp; pricing</p>
+      <h1 id="packages-title"><EditorText editorId="core-packages.v2.compare.headline" tag="h1" value="Consulting fees and project packages" /></h1>
+      <p className="rebuild-lead">If a change spans teams or systems, start with a consulting conversation. For one sales pipeline or a website with a defined scope, explore our standard packages.</p>
+      <div className="engagement-options">
+        <div>
+          <h2>Process discovery</h2>
+          <strong>From €2,500 per engagement</strong>
+          <p>Start with one workflow. We map the handover, identify the main constraint and give you a written recommendation. Implementation, migration and integration are quoted separately.</p>
+          <Link className="rebuild-text-link" href="/services/digital-strategy">Explore paid discovery →</Link>
+        </div>
+        <div>
+          <h2>Ongoing consultancy</h2>
+          <strong>From €1,500 per month</strong>
+          <p>Start with a monthly review of one process, an agreed action list and advice on the next change. Additional delivery time is scoped separately. Quarterly arrangements are also available.</p>
+          <Link className="rebuild-text-link" href="/services/ongoing-consultancy">Explore ongoing advice →</Link>
+        </div>
+      </div>
+      <p>Consulting fees exclude software subscriptions. Where it fits your requirements, our preferred CRM is Glyde, formerly Ingenium Portal.</p>
+      <div className="core-fit-links">
+        <Link href="/book-a-call?focus=digital-strategy">Discuss your project on a free 15-minute call <ArrowUpRight size={16} aria-hidden="true" /></Link>
+      </div>
+      <h2 className="standard-package-title">Standard packages</h2>
       <nav className="core-package-jumps" aria-label="Jump to a package">
         {offers.map(item => <a href={`#${item.id}`} key={item.id}>{item.name} ↓</a>)}
       </nav>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import styles from "./library.module.css";
 
-const sections = [["/blog","Blog & guides"],["/ebooks","Ebooks & checklists"],["/case-studies","Case studies"]];
+const sections = [["/blog","Blog"],["/ebooks","Ebooks & checklists"],["/case-studies","Case studies"]];
 
 export function LibraryHeader({active,title,children,search}:{active:string;title:string;children:ReactNode;search?:ReactNode}) {
   return <header className={styles.header}>

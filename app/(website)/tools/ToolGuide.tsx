@@ -33,6 +33,15 @@ export default function ToolGuide({ tool }: { tool: Tool }) {
         <p>{tool.method}</p>
         <h3>{guide.followUp}</h3>
         <p>{guide.advice}</p>
+        {tool.slug === "ai-readiness-assessment" && (
+          <Link href="/ai-agents">See how to test an AI workflow with a human reviewer →</Link>
+        )}
+        {tool.slug === "automation-roi-calculator" && (
+          <Link href="/automations">Explore automation examples for routing enquiries and scheduling follow-up →</Link>
+        )}
+        {tool.slug === "revenue-leakage-calculator" && (
+          <Link href="/revenue-systems-teardown">Request a review of where enquiries get lost →</Link>
+        )}
         <p>
           Ingenium Consulting provides this tool free of charge. Your answers
           stay in your browser. You can print your results or save them as a PDF

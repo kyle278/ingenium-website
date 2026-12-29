@@ -300,7 +300,7 @@ export const currentProjects: CurrentProject[] = [
     "types": [
       "ecommerce"
     ],
-    "description": "Sports nutrition and supplements, ready to shop online.",
+    "description": "Custom POS, shared in-store and online inventory, and SumUp payments for a sports supplement retailer.",
     "order": 6,
     "mobileImage": "/project-previews/nitro-sports-supplements-20261203-mobile.webp"
   },

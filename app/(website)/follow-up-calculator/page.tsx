@@ -13,6 +13,6 @@ export default function FollowUpCalculatorPage() {
       <p className="rebuild-lead">See the potential value of work affected by slow or missed replies. Use your own numbers; this is a rough guide, not a promise.</p>
     </header>
     <FollowUpCalculator />
-    <Link href="/#follow-up-problem" className="rebuild-text-link"><ArrowLeft size={17} aria-hidden="true" />Back to the follow-up overview</Link>
+    <Link href="/quote-follow-up" className="rebuild-text-link"><ArrowLeft size={17} aria-hidden="true" />Review your last five enquiries</Link>
   </article>;
 }

@@ -1,0 +1,21 @@
+export type Industry = {
+  slug: "audiology" | "specialist-retail";
+  name: string;
+  title: string;
+  description: string;
+  headline: string;
+  intro: string;
+  cta: string;
+  problemTitle: string;
+  problems: [string, string][];
+  methodTitle: string;
+  steps: [string, string][];
+  proofTitle: string;
+  proof: string;
+  price: string;
+  questions: [string, string][];
+  checkTitle: string;
+  checks: [string, string][];
+  callTitle: string;
+  callCopy: string;
+};

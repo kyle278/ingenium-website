@@ -13,14 +13,14 @@ const resourceLinks = ["/resources/crm-workflow-map.txt", "/resources/crm-accept
 
 const copy = {
   headline: "Know who owns the next step on every open quote.",
-  intro: "See which quotes are open, who owns them and when follow-up is due. We set up one sales pipeline in Ingenium Portal and test the first workflow with the people who’ll use it.",
-  problemTitle: "Why Ingenium Portal?",
-  problem: "Ingenium Portal is the customer relationship management (CRM) system we build and support. We start with one team and one pipeline, and test the agreed workflow with your team before handover.",
+  intro: "See which quotes are open, who owns them and when follow-up is due. We set up one sales pipeline in Glyde and test the first workflow with the people who’ll use it.",
+  problemTitle: "Why Glyde?",
+  problem: "Glyde, formerly Ingenium Portal, is the customer relationship management (CRM) system we build and support. We start with one team and one pipeline, and test the agreed workflow with your team before handover.",
   exampleTitle: "Keep the tools that already work.",
   example: "We agree what stays in your existing tools and what needs to move. If a connection would help, we check feasibility and access. Your written proposal sets out the agreed setup, support and data export arrangements.",
   steps: [
     { title: "Map the work before choosing the system", output: "Workflow map and written scope", text: "Review your current tools, roles, data and handovers. Agree one pipeline, up to five standard custom fields, workflow requirements and acceptance checks. Complex discovery is priced separately first." },
-    { title: "Configure, connect and test", output: "Configured pipeline and test records", text: "Configure Ingenium Portal, up to three workflows and one feasible external integration. Import one cleaned contact dataset, with record limits and field mapping agreed before implementation." },
+    { title: "Configure, connect and test", output: "Configured pipeline and test records", text: "Configure Glyde, up to three workflows and one feasible external integration. Import one cleaned contact dataset, with record limits and field mapping agreed before implementation." },
     { title: "Train, accept and hand over", output: "Team training and handover", text: "Set up up to five initial users, review basic dashboards and provide up to three hours of training. The agreed functionality has a 14-day defect warranty after handover." },
   ],
   faqs: [

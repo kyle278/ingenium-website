@@ -1,3 +1,4 @@
+import { industries } from "@/lib/industries";
 import { tools, version } from "@/lib/business-tools";
 import { getSeoRevision,mergeManagedSchemas } from "@/lib/portalIntegration/seo-runtime";
 import { pageSeo as managedSeo } from "@/lib/portalIntegration/seo-adapter";
@@ -21,6 +22,7 @@ type JsonLd = Record<string, unknown>;
 
 const routeLabelMap: Record<string, string> = {
   "/tools": "Free business tools",
+  "/tools/contract-mobilisation-check": "First Shift Check",
   ...Object.fromEntries(tools.map(t => ["/tools/" + t.slug, t.title])),
   "/packages": "Packages",
   "/starter-website": "Starter Website",
@@ -29,7 +31,10 @@ const routeLabelMap: Record<string, string> = {
   "/phone-ringing-website": "Phone Ringing Website",
   "/never-miss-a-lead": "Never Miss a Lead",
   "/leads-to-jobs": "Leads to Jobs",
-  "/results": "Results",
+  "/results": "Our work",
+  "/case-studies/nitro-sports-supplements-website": "Nitro Sports Supplements POS and e-commerce",
+  "/case-studies/carlow-hearing-crm": "Carlow Hearing CRM",
+  "/case-studies/farrell-quote-form": "Farrell Contract Cleaning",
   "/how-it-works": "How it works",
   "/visibility-check": "Free visibility check",
   "/follow-up-calculator": "Follow-up cost calculator",
@@ -133,7 +138,7 @@ function buildOrganizationSchema(): JsonLd {
       contactType: "sales and support",
       email: ORGANIZATION_EMAIL,
       telephone: ORGANIZATION_PHONE,
-      url: `${SITE_URL}/contact`,
+      url: `${SITE_URL}/book-a-call`,
     },
     areaServed: ["Ireland"],
     sameAs: [...ORGANIZATION_SAME_AS],
@@ -160,7 +165,28 @@ function buildWebPageSchema(pathname: string): JsonLd | null {
 
   const tool = tools.find(t => "/tools/" + t.slug === normalizedPathname);
   const url = toAbsoluteUrl(normalizedPathname);
-  const mainEntity = tool ? {
+  const industry = industries.find(item => normalizedPathname === "/industries/" + item.slug);
+  const isService = normalizedPathname.startsWith("/services/");
+  const mainEntity = normalizedPathname === "/services" ? {
+    "@type": "ItemList",
+    itemListElement: Object.values(pageSeo)
+      .filter(item => item.path.startsWith("/services/") && !item.noIndex)
+      .map((item, index) => ({
+        "@type": "ListItem", position: index + 1,
+        name: item.title.split(" | ")[0], url: toAbsoluteUrl(item.path),
+      })),
+  } : industry || isService ? {
+    "@type": "Service", "@id": url + "#service", url,
+    name: industry?.service ?? config.title.split(" | ")[0], description: config.description,
+    provider: { "@id": SITE_URL + "/#organization" },
+    areaServed: { "@type": "Country", name: "Ireland" },
+    ...(industry && { subjectOf: { "@id": SITE_URL + industry.project + "#webpage" } }),
+  } : normalizedPathname === "/industries" ? {
+    "@type": "ItemList", numberOfItems: industries.length,
+    itemListElement: industries.map((item, i) => ({
+      "@type": "ListItem", position: i + 1, name: item.service, url: url + "/" + item.slug,
+    })),
+  } : tool ? {
     "@type": "WebApplication",
     "@id": url + "#tool",
     name: tool.title,
@@ -173,7 +199,7 @@ function buildWebPageSchema(pathname: string): JsonLd | null {
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: 0, priceCurrency: "EUR", url },
     publisher: { "@id": SITE_URL + "/#organization" },
-  } : normalizedPathname === "/tools" ? {
+  } : normalizedPathname === "/results" ? { "@id": url + "#projects" } : normalizedPathname === "/tools" ? {
     "@type": "ItemList",
     numberOfItems: tools.length,
     itemListElement: tools.map((t, i) => ({
@@ -190,7 +216,7 @@ function buildWebPageSchema(pathname: string): JsonLd | null {
     description: config.description,
     url: toAbsoluteUrl(normalizedPathname),
     isPartOf: { "@id": `${SITE_URL}/#website` },
-    breadcrumb: { "@id": `${toAbsoluteUrl(normalizedPathname)}#breadcrumb` },
+    ...(normalizedPathname !== "/" && { breadcrumb: { "@id": `${url}#breadcrumb` } }),
     publisher: { "@id": `${SITE_URL}/#organization` },
   };
 }
@@ -220,7 +246,8 @@ export default async function RouteStructuredData({pathname}:{pathname:string}) 
 
   if (isPrivatePath(pathname) || pathname === "/blog" || pathname.startsWith("/blog/") || /\/(confirmed|thanks)$/.test(pathname)) return null;
 
-  const schemas = [buildBreadcrumb(pathname), buildOrganizationSchema(), buildWebSiteSchema()];
+  const schemas = [buildOrganizationSchema(), buildWebSiteSchema()];
+  if (normalizePathname(pathname) !== "/") schemas.push(buildBreadcrumb(pathname));
   const pageSchema = buildWebPageSchema(pathname);
   const serviceSchema = buildServiceSchema(pathname);
 

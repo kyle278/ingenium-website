@@ -1,14 +1,8 @@
 import { PanelsTopLeft } from "lucide-react";
 import styles from "./project-sample-badge.module.css";
 
-const workInProgress = new Set(["byf-portarlington", "fight-factory-pro-wrestling", "attic-jiu-jitsu", "kennypm", "tantrum"]);
-
-export function getProjectBadge(url: string, slug: string) {
-  // Live client work can also use its Vercel deployment address.
-  if (slug === "farrell-cleaning") return null;
-  if (workInProgress.has(slug)) return "WIP";
-  return new URL(url).hostname.endsWith(".vercel.app") ? "Sample" : null;
-}
+import { getProjectBadge } from "@/lib/project-status";
+export { getProjectBadge };
 
 export default function ProjectSampleBadge({ url, slug }: { url: string; slug: string }) {
   const label = getProjectBadge(url, slug);

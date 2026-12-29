@@ -1,3 +1,4 @@
+import { legacyPortfolioUrl } from "@/lib/portfolio-filters";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import {
@@ -128,6 +129,10 @@ export async function proxy(request: NextRequest) {
         const requestHeaders = new Headers(request.headers); requestHeaders.set("x-ingenium-path", blogPath); const response = NextResponse.next({ request: { headers: requestHeaders } }); response.headers.set("Cache-Control", "no-store"); return response;
       } catch { return new NextResponse(BLOG_UNAVAILABLE_HTML, { status: 503, headers: { ...headers, "Content-Type": "text/html; charset=utf-8", "Retry-After": "60" } }); }
     }
+  if (request.nextUrl.pathname === "/results" && ["GET","HEAD"].includes(request.method)) {
+    const clean = legacyPortfolioUrl(new URL(request.url));
+    if (clean) return NextResponse.redirect(clean, 308);
+  }
   if (!managedPath(request.nextUrl.pathname)) return gate;
   const revision = await readSeoRevision(true),
     rule = revision ? seoRedirect(revision.snapshot, request.url) : null;

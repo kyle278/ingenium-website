@@ -37,7 +37,8 @@
 .consult-page h1, .consult-page h2, .consult-page h3 { font-family: var(--font-display), sans-serif; font-weight: 600; }
 .consult-page h1 { font-size: var(--consult-title); line-height: var(--consult-title-leading); letter-spacing: var(--consult-tracking); text-wrap: balance; }
 .consult-page h2 { font-size: var(--consult-heading); line-height: 1.18; letter-spacing: var(--consult-tracking); text-wrap: balance; }
-.consult-page h3 { font-size: var(--consult-subheading); line-height: 1.4; letter-spacing: -.025em; }
+.consult-page h3, .consult-page .consult-service-row h2 { font-size: var(--consult-subheading); line-height: 1.4; letter-spacing: -.025em; }
+.consult-page .consult-service-row h2 { text-wrap: inherit; }
 .consult-page p, .consult-page li { font-size: var(--consult-body); line-height: var(--consult-leading); }
 .consult-page p { color: var(--consult-muted); }
 .consult-page p + p { margin-top: var(--consult-space-sm); }
@@ -72,7 +73,7 @@
 .consult-services { border-top: var(--consult-hairline) solid var(--consult-line); }
 .consult-service-row { display: grid; grid-template-columns: 1fr .9fr auto; align-items: center; gap: var(--consult-space-lg); padding-block: var(--consult-space-xl); border-bottom: var(--consult-hairline) solid var(--consult-line); color: var(--consult-ink); text-decoration: none; transition: color var(--consult-ease); }
 .consult-service-row span { color: var(--consult-teal); font-size: var(--consult-small); text-decoration: underline; text-underline-offset: .3em; }
-.consult-service-row:hover h3 { color: var(--consult-blue); }
+.consult-service-row:hover :is(h2,h3) { color: var(--consult-blue); }
 .consult-experience { display: grid; grid-template-columns: .8fr 1fr; gap: var(--consult-space-xl); border-block: var(--consult-hairline) solid var(--consult-line); padding-block: var(--consult-space-xl); }
 .consult-experience-feature { border-left: 3px solid var(--consult-teal); padding-left: var(--consult-space-md); }
 .consult-experience-feature > span { color: var(--consult-teal); font-size: var(--consult-small); }
@@ -174,3 +175,6 @@
   .consult-hero { padding-block: 2rem; }
   .consult-hero h1 { font-size: clamp(2.2rem, 9.5vw, 3.4rem); }
 }
+
+.consult-adviser { width: 100%; max-width: 24rem; justify-self: center; }
+.consult-adviser img { aspect-ratio: 1.15; object-position: center 24%; }

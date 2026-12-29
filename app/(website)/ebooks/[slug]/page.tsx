@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound, redirect } from "next/navigation";
 import { gatedGuides } from "@/lib/ebooks";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, pageSeo } from "@/lib/seo";
 import DownloadForm from "./DownloadForm";
 import styles from "./guide.module.css";
 
@@ -19,8 +19,7 @@ async function lookup({params}: Props) {
 
 export async function generateMetadata(props: Props) {
   const guide = await lookup(props);
-  return buildMetadata({ title: guide.title + " | Free PDF | Ingenium Consulting", description: guide.summary,
-    path: "/ebooks/" + guide.slug, keywords: [guide.title], socialImage: "/ebooks/" + guide.slug + ".webp" });
+  return buildMetadata(pageSeo["/ebooks/" + guide.slug]);
 }
 
 export default async function GuidePage(props: Props) {

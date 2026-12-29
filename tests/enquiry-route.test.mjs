@@ -1,4 +1,5 @@
 import test from 'node:test';
+import * as inbound from '../lib/inbound.ts';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,9 +18,11 @@ const starter=starterModule.exports;
 const origin='https://website.example.test';
 function payload(id='11111111-1111-4111-8111-111111111111') {return {request_id:id,form_slug:'contact',fields:{name:'Test Person',first_name:'Test',last_name:'Person',email:'test@example.test',service:'connected',message:'A useful project description.',budget_range:'2000-5000',privacy_consent:'true',marketing_consent:'false',consent_version:contract.NOTICE_VERSION,consent_text_snapshot:contract.PRIVACY_NOTICE},tracking:{submission_url:origin+'/contact?token=private',utm_source:'linkedin',first_touch:{landing_url:origin+'/?email=private@example.test',utm_source:'linkedin'}}};}
 function request(body=payload(), options={}) {return new Request(origin+'/api/enquiry',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json',...options.headers},body:typeof body==='string'?body:JSON.stringify(body)});}
-function load(fetchImplementation=async()=>Response.json({ok:true,submission_id:'accepted-id'},{status:201}), clock=Date) {
+function load(fetchImplementation=async()=>Response.json({ok:true,submission_id:'accepted-id'},{status:201}), clock=Date, preview=false) {
  const calls=[];const compiledModule={exports:{}};
- vm.runInNewContext(compile('app/api/enquiry/route.ts'),{module:compiledModule,exports:compiledModule.exports,URL,Buffer,AbortSignal,Date:clock,fetch:async(...args)=>{calls.push(args);return fetchImplementation(...args)},require(name){
+ vm.runInNewContext(compile('app/api/enquiry/route.ts'),{module:compiledModule,exports:compiledModule.exports,process:{env:{NEXT_PUBLIC_INBOUND_PREVIEW:preview?"1":"0"}},URL,Buffer,AbortSignal,Date:clock,fetch:async(...args)=>{calls.push(args);return fetchImplementation(...args)},require(name){
+  if(name==='@/lib/seo')return {PUBLIC_DISCOVERY_PATHS:['/','/industries/audiology','/case-studies/carlow-hearing-crm','/services/crm-implementation']};
+  if(name==='@/lib/inbound')return inbound;
   if(name==='node:crypto')return crypto;
   if(name==='next/server')return {NextResponse:{json:(body,options)=>Response.json(body,options)}};
   if(name==='@/lib/enquiry-contract')return contract;
@@ -81,4 +84,78 @@ test('a mismatched package cannot smuggle monetary or promotion claims upstream'
  assert.equal(sent.metadata.package_quote,undefined);
  assert.equal(sent.fields.package_setup_eur,undefined);
  assert.equal(sent.fields.starter_promotion_eligible,undefined);
+});
+
+test('consulting callback forwards the discussion, investment and source without a package quote', async () => {
+  const api = load();
+  const body = payload();
+  Object.assign(body.fields, {
+    intent: 'free-call', service: 'not-sure', phone: '+353 85 123 4567',
+    message: 'Free 15-minute call request. Discuss: Discovery & process improvement.',
+    budget_range: '10000-plus'
+  });
+  const result = await api.POST(request(body));
+  assert.equal(result.status, 201);
+  const sent = JSON.parse(api.calls[0][1].body);
+  assert.equal(sent.fields.message, body.fields.message);
+  assert.equal(sent.fields.budget_range, '10000-plus');
+  assert.equal(sent.metadata.first_touch.utm_source, 'linkedin');
+  assert.equal(sent.metadata.package_quote, undefined);
+  assert.equal((await result.json()).submission_id, 'accepted-id');
+});
+
+test('a one-time guide request needs email and privacy but no phone or marketing subscription', async () => {
+  const api = load();
+  const body = payload();
+  Object.assign(body.fields, {
+    service: 'not-sure', budget_range: '',
+    message: 'First Shift Check. Please email me the contract mobilisation decision brief and meeting checklist once. No callback requested.'
+  });
+  assert.equal((await api.POST(request(body))).status, 201);
+  const sent = JSON.parse(api.calls[0][1].body);
+  assert.equal(sent.form_slug, 'contact');
+  assert.equal(sent.fields.marketing_consent, 'false');
+  assert.equal(sent.fields.message, body.fields.message);
+  assert.equal(sent.fields.phone, undefined);
+  assert.equal(sent.metadata.package_quote, undefined);
+});
+
+test('preview returns a repeatable receipt without contact details or a portal call',async()=>{
+ const api=load(undefined,Date,true), body=payload();
+ const a=await (await api.POST(request(body))).json();
+ assert.equal(a.preview,true);
+ assert.equal(a.item.source,'linkedin');
+ assert.doesNotMatch(JSON.stringify(a),/Test Person|example.test|useful project/);
+ assert.deepEqual(await (await api.POST(request(body))).json(),a);
+ assert.equal(api.calls.length,0);
+});
+test('guide permission is separate from newsletter permission and cannot override routing',async()=>{
+ const api=load(), body=payload();
+ Object.assign(body.fields,{intent:'first-shift-guide',marketing_consent:'true',marketing_consent_text:inbound.seriesNotice,inbound_score:'100',inbound_route:'consulting'});
+ assert.equal((await api.POST(request(body))).status,201);
+ const f=JSON.parse(api.calls[0][1].body).fields;
+ assert.equal(f.inbound_score,'0');
+ assert.equal(f.inbound_route,'guide');
+ assert.equal(f.inbound_sequence,'first-shift-2');
+ assert.equal(f.marketing_consent,'false');
+ assert.equal(f.inbound_lesson_consent,'true');
+});
+
+test('the CRM receives bounded public paths and the chosen industry, excluding answers and forged inbound fields',async()=>{
+ const api=load(), input=payload();
+ Object.assign(input.fields,{intent:'free-call',phone:'+35315123456',discussion_type:'crm',industry_focus:'audiology',inbound_score:'100',inbound_pages:'forged'});
+ Object.assign(input.tracking,{visitor_id:crypto.randomUUID(),session_id:crypto.randomUUID(),
+   first_touch:{channel:'Search referral',landing_url:origin+'/industries/audiology?x=secret'},
+   latest_touch:{utm_source:'linkedin',utm_campaign:'clinic',landing_url:origin+'/case-studies/carlow-hearing-crm'},
+   journey:{pages:['/industries/audiology','/industries/audiology','/internal/private','/services/crm-implementation?hidden=secret'],checks:['/industries/audiology','/services/crm-implementation'],answers:['secret']}});
+ const result=await api.POST(request(input));
+ assert.equal(result.status,201);
+ const sent=JSON.parse(api.calls[0][1].body);
+ assert.equal(sent.fields.inbound_industry,'audiology');
+ assert.equal(sent.fields.inbound_source,'Search referral');
+ assert.equal(sent.fields.inbound_latest,'linkedin');
+ assert.equal(sent.fields.inbound_pages,'/industries/audiology');
+ assert.equal(sent.fields.inbound_completed_checks,'/industries/audiology');
+ assert.notEqual(sent.fields.inbound_score,'100');
+ assert.ok(!JSON.stringify(sent).includes('secret'));
 });

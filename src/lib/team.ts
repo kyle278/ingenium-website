@@ -27,7 +27,7 @@ export const teamMembers: TeamMemberRecord[] = [
     category: "Founder, Ingenium",
     accent: "from-[rgba(0,87,191,0.18)] via-white to-[rgba(0,103,102,0.14)]",
     summary:
-      "Previously Lead Solutions Consultant at MarCloud and Salesforce Consultant at Tether, Kyle helps businesses track enquiries, manage quotes and follow up with customers.",
+      "Previously Lead Solutions Consultant at MarCloud and Salesforce Consultant at Tether, Kyle leads process discovery, CRM implementation and adoption with sales and operations teams.",
     focus: ["Web design", "CRM development", "Automation and AI design"],
     image: kyleHeadshot,
   },

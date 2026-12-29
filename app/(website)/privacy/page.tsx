@@ -20,7 +20,7 @@ export default function PrivacyPage() {
           items: [
             "Name, email address, phone number, company name, and message content submitted through forms.",
             "Project, service, or review details supplied during enquiry or intake.",
-            "Basic website usage data such as pages viewed, referral source, device information, and form events where analytics are enabled.",
+            "With optional analytics enabled, we can link your referral source, campaign, page visits and form events to an enquiry. The enquiry summary includes up to ten recent resource or service pages and completed industry checks from this session. Check answers are excluded. You can change your choice in Privacy settings.",
             "Business correspondence created when visitors contact Ingenium directly.",
           ],
         },

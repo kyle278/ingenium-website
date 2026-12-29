@@ -47,5 +47,6 @@ export default function QuoteFollowUpGuide() {
       </div>
       <Link href="/business-growth#enquiry-demo" className="rebuild-button">See a sample enquiry<ArrowUpRight size={17} aria-hidden="true" /></Link>
     </section>
+    <p className="rebuild-lead">Already won the work? <Link href="/contract-mobilisation" className="rebuild-text-link">Check the handover to the site team →</Link></p>
   </article>;
 }

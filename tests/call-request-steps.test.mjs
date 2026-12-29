@@ -1,4 +1,5 @@
 import test from 'node:test';
+import * as inbound from '../lib/inbound.ts';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -16,6 +17,7 @@ function mount(props = {}, send = async () => ({ ok: true, submission_id: 'test-
     compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022 },
   }).outputText;
   vm.runInNewContext(code, { exports: mod.exports, module: mod, Date, Intl, require(name) {
+    if (name === '@/lib/inbound') return inbound;
     if (name === 'react/jsx-runtime') return { jsx, jsxs: jsx, Fragment: 'fragment' };
     if (name === 'react') return {
       useEffect: () => {},
@@ -218,4 +220,43 @@ test('general website enquiries do not select a priced offer', async () => {
   await view.submit();
   assert.equal(view.sent[0].fields.service, 'website');
   assert.equal(view.sent[0].fields.package_id, undefined);
+});
+
+test('consulting topics retain investment and context without attaching a package', async () => {
+  for (const [title, service] of [
+    ['Discovery & process improvement', 'not-sure'],
+    ['CRM & systems implementation', 'crm'],
+    ['Salesforce & marketing automation', 'crm'],
+    ['Ongoing consultancy', 'not-sure'],
+  ]) {
+    const view = mount();
+    view.click(title);
+    await view.submit();
+    view.change('first_name', 'Test');
+    view.change('last_name', 'Owner');
+    view.change('phone', '+353 85 123 4567');
+    view.change('budget_range', '10000-plus');
+    view.change('notes', 'Confirm the site owner before launch');
+    await view.submit();
+    view.change('privacy_consent', true);
+    await view.submit();
+    const {fields} = view.sent[0];
+    assert.equal(fields.service, service);
+    assert.ok(fields.message.includes(title));
+    assert.ok(fields.message.includes('Confirm the site owner'));
+    assert.equal(fields.budget_range, '10000-plus');
+    assert.equal(fields.package_id, undefined);
+    assert.equal(view.recorded.length, 1);
+  }
+});
+
+test('changing a prefilled discovery topic clears the previous discussion', async () => {
+  const view = mount({ contextName: 'Discovery & process improvement' });
+  view.click('Change topic');
+  view.click('CRM & systems implementation');
+  await view.details();
+  view.change('privacy_consent', true);
+  await view.submit();
+  assert.doesNotMatch(view.sent[0].fields.message, /Discovery & process/);
+  assert.match(view.sent[0].fields.message, /CRM & systems implementation/);
 });

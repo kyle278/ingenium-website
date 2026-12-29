@@ -135,7 +135,7 @@ export default async function CorePackagePage({ packageId, initialExample }: { p
         <h2 id="enquiry-demo-heading">From “No owner yet” to a dated follow-up.</h2>
         <div>
           <p>Follow one sample quote request from the moment it arrives to the moment someone owns the next action.</p>
-          <a href="#package-example" className="rebuild-text-link">See a live quote form<ArrowRight size={16} aria-hidden="true" /></a>
+          <a href="#package-example" className="rebuild-text-link">See a past quote form<ArrowRight size={16} aria-hidden="true" /></a>
         </div>
       </div>
       <EnquiryJourney key={initialExample ?? "default"} initialExample={initialExample} />
@@ -147,15 +147,15 @@ export default async function CorePackagePage({ packageId, initialExample }: { p
       {isGrowth ? <>
         <article className="growth-proof">
           <div className="growth-proof-copy">
-            <p className="brand-eyebrow">Published client website</p>
+            <p className="brand-eyebrow">Past client work</p>
             <h3>Farrell Contract Cleaning</h3>
-            <p>The website we built gives home and business customers a dedicated route to ask for a quote. The first step asks what type of cleaning they need and how they prefer to be contacted.</p>
-            <a href="https://www.farrellcleaning.ie/quote" className="rebuild-button" target="_blank" rel="noopener noreferrer">Open Farrell’s live quote form<ArrowUpRight size={17} aria-hidden="true" /></a>
-            <p className="core-small">You can inspect the first step without entering any details. The walkthrough above uses sample records to show how your team could handle follow-up.</p>
+            <p>The website we built gave home and business customers a dedicated route to ask for a quote. The first step asked what type of cleaning they need and how they prefer to be contacted.</p>
+            <Link href="/case-studies/farrell-quote-form" className="rebuild-button">Explore the original quote form<ArrowUpRight size={17} aria-hidden="true" /></Link>
+            <p className="core-small">The project archive shows the original design. The walkthrough above uses fictional records to demonstrate follow-up.</p>
           </div>
           <figure className="growth-proof-capture">
-            <Image src="/project-previews/farrell-quote-mobile.webp" alt="First step of Farrell Contract Cleaning’s live quote form on a phone, showing service type and preferred contact method" width={716} height={1394} sizes="(max-width: 600px) 75vw, 290px" />
-            <figcaption>Live quote form on mobile · Step 1 of 3</figcaption>
+            <Image src="/project-previews/farrell-quote-mobile.webp" alt="First step of Farrell Contract Cleaning’s original quote form on a phone, showing service type and preferred contact method" width={716} height={1394} sizes="(max-width: 600px) 75vw, 290px" />
+            <figcaption>Archived quote form on mobile · Step 1 of 3</figcaption>
           </figure>
         </article>
         <div className="growth-proof-next">

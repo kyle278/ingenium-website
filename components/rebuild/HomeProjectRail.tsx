@@ -71,7 +71,7 @@ export default function HomeProjectRail({ editorId }: { editorId: string }) {
     <header className={styles.heading}>
       <h2 id="home-work-heading"><EditorText editorId={`${editorId}.heading`} tag="h2" value="Built for real Irish businesses." /></h2>
       <div className={styles.actions}>
-        <Link href="/results#current-projects" className="rebuild-text-link">See all projects<ArrowUpRight size={17} aria-hidden="true" /></Link>
+        <Link href="/results" className="rebuild-text-link">See all projects<ArrowUpRight size={17} aria-hidden="true" /></Link>
         <div className={styles.controls} aria-label="Project scrolling controls">
           <button type="button" aria-label="Previous projects" aria-controls="home-project-rail" onClick={() => move(-1)}><ArrowLeft size={18} aria-hidden="true" /></button>
           {!reducedMotion && <button type="button" aria-label={paused ? "Resume automatic project scrolling" : "Pause automatic project scrolling"} aria-controls="home-project-rail" onClick={() => setPaused(value => !value)}>{paused ? <Play size={17} aria-hidden="true" /> : <Pause size={17} aria-hidden="true" />}</button>}

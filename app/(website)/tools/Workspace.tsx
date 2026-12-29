@@ -20,17 +20,25 @@ import Worksheet from "./Worksheet";
 import Calculator from "./Calculator";
 import "./tools.css";
 
+type DirectoryEntry = Pick<Tool, "slug" | "title" | "category" | "description" | "audience" | "action" | "minutes" | "art" | "fields" | "method">;
+const directory: DirectoryEntry[] = [{
+  slug: "contract-mobilisation-check", title: "First Shift Check", category: "Strategy & Operations",
+  description: "Compare sales and operations across five site starts and print a handover plan.",
+  audience: "Commercial cleaning contractors", action: "Check five starts", minutes: 5, art: 6,
+  method: "Contract mobilisation, first shift readiness, site access and staff time", fields: [],
+}, ...tools];
+
 const icons = [TrendingUp, Megaphone, Globe, Workflow, Settings2];
 const keys = ["sales", "marketing", "website", "automation", "operations"];
 const groups = categories.map((name, i) => ({
   name,
   key: keys[i],
   icon: icons[i],
-  list: tools.filter((t) => t.category === name),
+  list: directory.filter((t) => t.category === name),
 }));
-const url = (t: Tool) => "/tools/" + t.slug;
+const url = (t: DirectoryEntry) => "/tools/" + t.slug;
 
-function Card({ tool: t }: { tool: Tool }) {
+function Card({ tool: t }: { tool: DirectoryEntry }) {
   const Icon = icons[categories.indexOf(t.category)];
   return (
     <Link href={url(t)} className="bt-card bt-panel">
@@ -71,7 +79,7 @@ export default function Workspace({
   );
   const term = query.trim().toLowerCase();
   const list = term
-    ? tools.filter((t) =>
+    ? directory.filter((t) =>
         term
           .split(/\s+/)
           .every((word) =>
@@ -88,7 +96,7 @@ export default function Workspace({
               .includes(word),
           ),
       )
-    : (group?.list ?? tools);
+    : (group?.list ?? directory);
   return (
     <div className="bt">
       <aside className="bt-sidebar">
@@ -106,7 +114,7 @@ export default function Workspace({
             );
           }}
         >
-          <option value="">All tools ({tools.length})</option>
+          <option value="">All tools ({directory.length})</option>
           {groups.map((g) => (
             <option disabled={!g.list.length} key={g.key} value={g.key}>
               {g.name} ({g.list.length || "WIP"})
@@ -120,7 +128,7 @@ export default function Workspace({
             onClick={() => search("")}
           >
             <LayoutGrid />
-            All tools<span>{tools.length}</span>
+            All tools<span>{directory.length}</span>
           </Link>
           {groups.map(({ name, key, icon: Icon, list }, i) =>
             list.length ? (
@@ -182,7 +190,7 @@ export default function Workspace({
                 : group
                   ? "Choose a tool to try it with your own numbers."
                   : "Choose from " +
-                    tools.length +
+                    directory.length +
                     " free tools for sales, marketing, websites, automation and operations. No sign-up required."}
             </p>
             {list.length ? (

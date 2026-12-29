@@ -79,7 +79,7 @@ export default function IngeniumTracking() {
   }
   return <>
     <button className="consent-settings" type="button" onClick={() => setOpen(true)}>Privacy settings</button>
-    {(open || choice === null) && choice !== "loading" && <section className="consent-panel" aria-label="Analytics preferences"><h2>Your privacy choices</h2><p>Essential features let you send an enquiry. Optional analytics help us understand which pages are useful. Your choice won’t affect the form. <a href="/privacy">Privacy Policy</a></p><div><button type="button" onClick={() => choose("rejected")}>Reject optional</button><button type="button" onClick={() => choose("accepted")}>Accept analytics</button>{choice && <button type="button" onClick={() => setOpen(false)}>Close</button>}</div></section>}
+    {(open || choice === null) && choice !== "loading" && <section className="consent-panel" aria-label="Analytics preferences"><h2>Your privacy choices</h2><p>Essential features let you send an enquiry. Optional analytics link the pages you visit and checks you complete to any enquiry you send. Your choice won’t affect the form. <a href="/privacy">Privacy Policy</a></p><div><button type="button" onClick={() => choose("rejected")}>Reject optional</button><button type="button" onClick={() => choose("accepted")}>Accept analytics</button>{choice && <button type="button" onClick={() => setOpen(false)}>Close</button>}</div></section>}
   </>;
 }
 

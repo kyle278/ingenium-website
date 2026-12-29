@@ -1,0 +1,7 @@
+.demo {min-width:0;background:var(--consult-soft);border:1px solid var(--consult-line);padding:clamp(1rem,3vw,2.4rem);border-radius:var(--consult-radius)}
+.demo dl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-block:1.25rem;border-block:1px solid var(--consult-line);padding-block:1rem}
+.demo dt {font-size:clamp(.78rem,1.4vw,.95rem);color:var(--consult-muted)}
+.demo dd {font:600 2rem/1.3 var(--font-display),sans-serif;color:var(--consult-blue);margin:0}
+.demo button {cursor:pointer;min-height:44px}
+.demo button:focus-visible {outline:3px solid var(--consult-teal);outline-offset:3px}
+.demo p[role=status] {min-height:5em}

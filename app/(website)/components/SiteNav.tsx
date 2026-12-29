@@ -11,12 +11,13 @@ import { useEffect, useRef, useState } from "react";
 const menus = {
   Services: [
     ["/services", "All services"],
+    ["/industries", "Industries"],
     ...consultingServices.map(item => ["/services/" + item.slug, item.name]),
-    ["/packages", "Packages & pricing"],
+    ["/packages", "Engagements & pricing"],
   ],
   Resources: [
     ["/resources", "All resources"],
-    ["/blog", "Blog & guides"],
+    ["/blog", "Blog"],
     ["/tools", "Free tools"],
     ["/ebooks", "Ebooks & checklists"],
     ["/case-studies", "Case studies"],

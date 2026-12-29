@@ -267,7 +267,7 @@ html:has(.call-page) { scroll-behavior: auto; }
 .call-field { display: grid; gap: 7px; min-width: 0; }
 .call-field label, .call-windows legend { font-size: .875rem; font-weight: 550; }
 .call-field label span, .call-windows legend span { color: var(--color-text-muted); font-weight: 400; font-size: .8125rem; }
-.call-field :is(input, textarea) { min-height: 48px; width: 100%; min-width: 0; padding: 11px 12px; border: 1px solid var(--control-border); border-radius: 6px; background: var(--local-white); color: var(--color-text); font: inherit; font-size: 1rem; }
+.call-field :is(input, textarea, select) { min-height: 48px; width: 100%; min-width: 0; padding: 11px 12px; border: 1px solid var(--control-border); border-radius: 6px; background: var(--local-white); color: var(--color-text); font: inherit; font-size: 1rem; }
 .call-field small, .call-help { color: var(--color-text-muted); font-size: .8125rem; line-height: 1.6; }
 .call-windows { border: 0; padding: 0; margin: 0; min-width: 0; }
 .call-windows legend { padding: 0; margin-bottom: 9px; }

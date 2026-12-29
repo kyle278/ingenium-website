@@ -1,105 +1,128 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight, Search, SlidersHorizontal, X } from "lucide-react";
-import { filterProjects, industryTags, showcaseProjects, websiteTypeTags } from "@/lib/current-projects";
-import { getProjectBadge } from "./ProjectSampleBadge";
+import Image from "next/image";
+import Link from "next/link";
+import { useState, useSyncExternalStore } from "react";
+import { filterPrefix } from "@/lib/portfolio-filters";
+import { ArrowUpRight, Layers, Search, SlidersHorizontal, X } from "lucide-react";
+import { portfolio, services, serviceKeys, selectWork, projectListSchema, type Work } from "@/lib/portfolio";
 import ProjectPreview from "./ProjectPreview";
 import styles from "./current-projects.module.css";
 
-export default function CurrentProjects({ heading = "Website projects" }: { heading?: string }) {
-  const [industries, setIndustries] = useState<string[]>([]);
-  const [types, setTypes] = useState<string[]>([]);
+function watchFilters(update: () => void) {
+  window.addEventListener("hashchange", update);
+  window.addEventListener("popstate", update);
+  window.addEventListener("portfoliochange", update);
+  return () => {
+    window.removeEventListener("hashchange", update);
+    window.removeEventListener("popstate", update);
+    window.removeEventListener("portfoliochange", update);
+  };
+}
+function readFilters() {
+  const hash = window.location.hash;
+  return hash.startsWith(filterPrefix) ? hash.slice(filterPrefix.length) : "";
+}
+
+function ProjectCard({ project }: { project: Work }) {
+  const {slug, href, name, website, badge, tags, image, featured, description} = project;
+  return <article id={slug === "carlow-hearing" ? slug : "project-" + slug} data-project={slug} className={styles.project}>
+    <Link href={href} className={styles.card} aria-labelledby={"name-" + slug} aria-describedby={"description-" + slug}>
+      <div className={styles.art}>
+        {website ? <ProjectPreview project={website} gallery/> : image ?
+          <Image src={image} alt={project.imageAlt ?? name} width={1536} height={1024} sizes="(max-width: 700px) 90vw, (max-width: 1050px) 45vw, 390px" priority={featured} fetchPriority={featured ? "high" : "auto"}/> :
+          <Layers aria-hidden="true" size={60} strokeWidth={1.2}/>}
+        {featured && <span className={styles.featured}>Featured</span>}
+      </div>
+      <div className={styles.body}>
+        <div className={styles.title}>
+          <h2 id={"name-"+slug}>{name}</h2><ArrowUpRight size={21} aria-hidden="true"/>
+        </div>
+        <p id={"description-"+slug}>{description}</p>
+        <ul className={styles.tags} aria-label="Project services">
+          {badge && <li className={styles.status}>{badge}</li>}
+          {tags.map(key => <li key={key}>{services[key]}</li>)}
+          {project.otherServices?.map(label => <li key={label}>{label}</li>)}
+        </ul>
+      </div>
+    </Link>
+  </article>;
+}
+
+export default function CurrentProjects({ published = [], site }: { published?: Work[]; site: string }) {
+  const filters = useSyncExternalStore(watchFilters, readFilters, () => "");
+  const params = new URLSearchParams(filters);
   const [query, setQuery] = useState("");
-  const [filtersOpen, setFiltersOpen] = useState(false);
-  const resultsRef = useRef<HTMLDivElement>(null);
-  const countRef = useRef<HTMLParagraphElement>(null);
-  const projects = filterProjects(showcaseProjects, { industries, types, query });
-  const filterCount = industries.length + types.length;
-  const hasFilters = filterCount > 0 || query.length > 0;
-
-  function toggle(group: "industry" | "type", id: string) {
-    const update = (selected: string[]) => selected.includes(id) ? selected.filter(tag => tag !== id) : [...selected, id];
-    if (group === "industry") setIndustries(update); else setTypes(update);
+  const [more, setMore] = useState(false);
+  const items = [...portfolio, ...published];
+  const options = [
+    ...serviceKeys.map(key=>({key,label:services[key]})),
+    ...[...new Set(published.flatMap(item=>item.otherServices || []))].map(key=>({key,label:key}))
+  ];
+  const selected = params.getAll("work").filter(s=>options.some(o=>o.key===s));
+  const industries = [...new Set(items.flatMap(p=>p.industries))].sort();
+  const formats = [...new Set(items.flatMap(p=>p.formats))].sort();
+  const industry = industries.find(s=>s===params.get("industry")) || "";
+  const format = formats.find(s=>s===params.get("format")) || "";
+  const sort = params.get("sort");
+  const order = sort === "az" || sort === "za" ? sort : "";
+  const projects = selectWork(items,selected,industry,format,query,order);
+  function change(values: Record<string,string[]>) {
+    const url = new URL(window.location.href);
+    const next = new URLSearchParams(filters);
+    for (const [key, entries] of Object.entries(values)) {
+      next.delete(key);
+      entries.filter(Boolean).forEach(entry=>next.append(key,entry));
+    }
+    url.hash = next.size ? filterPrefix + next.toString() : "";
+    window.history.replaceState(null,"",url);
+    window.dispatchEvent(new Event("portfoliochange"));
   }
-  function reset() { setIndustries([]); setTypes([]); setQuery(""); }
-  function showResults() {
-    setFiltersOpen(false);
-    requestAnimationFrame(() => {
-      resultsRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
-      countRef.current?.focus({ preventScroll: true });
-    });
+  function reset() {
+    setQuery("");
+    change({work:[], industry:[], format:[]});
   }
-
-  return <section id="current-projects" className={`rebuild-section ${styles.section}`} aria-labelledby="current-projects-heading">
-    <header className={styles.heading}>
-      <div><h2 id="current-projects-heading" className="rebuild-section-heading">{heading}</h2><p>Different businesses. Thoughtfully built websites.</p></div>
-      <span className={styles.previewNote}>Desktop &amp; mobile, side by side.</span>
-    </header>
-    <div className={styles.layout}>
-      <aside className={styles.sidebar} aria-label="Project filters">
-        <button type="button" className={styles.mobileToggle} aria-expanded={filtersOpen} aria-controls="project-filter-panel" onClick={() => setFiltersOpen(!filtersOpen)}>
-          <SlidersHorizontal size={17} aria-hidden="true" />Filter projects{filterCount > 0 && <span>{filterCount}</span>}<ArrowDown size={16} aria-hidden="true" />
+  const filtered = Boolean(selected.length || industry || format || query);
+  return <section id="current-projects" className={styles.section} aria-label="Projects">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{
+      __html: JSON.stringify(projectListSchema(projects, site)).replace(/</g,"\\u003c")
+    }}/>
+    <div className={styles.filters}>
+      <div className={styles.services} role="group" aria-label="Filter by service">
+        <button type="button" aria-pressed={!filtered} onClick={reset}>All projects</button>
+        {options.map(({key,label})=><button type="button" key={key} aria-pressed={selected.includes(key)}
+          onClick={()=>change({work:selected.includes(key)?selected.filter(v=>v!==key):[...selected,key]})}>{label}</button>)}
+      </div>
+      <div className={styles.toolbar}>
+        <label className={styles.search}>
+          <Search size={17} aria-hidden="true"/>
+          <input aria-label="Search projects" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search projects"/>
+        </label>
+        <button className={styles.more} type="button" aria-expanded={more} aria-controls="project-options" onClick={()=>setMore(!more)}>
+          <SlidersHorizontal size={16}/>Filters &amp; sort{(industry || format) && " (" + [industry,format].filter(Boolean).length + ")"}
         </button>
-        <div id="project-filter-panel" className={styles.filterPanel} data-open={filtersOpen}>
-          <div className={styles.filterHeader}><h3>Explore the work</h3>{hasFilters && <button type="button" onClick={reset}>Clear all</button>}</div>
-          <label className={styles.search}><Search size={16} aria-hidden="true" /><span className="sr-only">Search projects</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Find a project" /></label>
-          <button type="button" className={styles.allProjects} aria-pressed={!hasFilters} onClick={reset}>All projects<span>{showcaseProjects.length}</span></button>
-          <p className={styles.filterHint}>Choose one or more in each group.</p>
-          <fieldset className={styles.filterGroup}>
-            <legend>Industry</legend>
-            {industryTags.map(tag => <label key={tag.id} className={styles.option}>
-              <input type="checkbox" checked={industries.includes(tag.id)} onChange={() => toggle("industry", tag.id)} />
-              <span>{tag.label}</span><small aria-hidden="true">{showcaseProjects.filter(project => project.industries.includes(tag.id)).length}</small>
-            </label>)}
-          </fieldset>
-          <fieldset className={styles.filterGroup}>
-            <legend>Website type</legend>
-            {websiteTypeTags.map(tag => <label key={tag.id} className={styles.option}>
-              <input type="checkbox" checked={types.includes(tag.id)} onChange={() => toggle("type", tag.id)} />
-              <span>{tag.label}</span><small aria-hidden="true">{showcaseProjects.filter(project => project.types.includes(tag.id)).length}</small>
-            </label>)}
-          </fieldset>
-          <details className={styles.directory}>
-            <summary>Jump to a project <ArrowDown size={14} aria-hidden="true" /></summary>
-            <nav aria-label="Jump to a project">{projects.map(project => <a key={project.slug} href={`#project-${project.slug}`}>{project.name}<ArrowUpRight size={12} aria-hidden="true" /></a>)}</nav>
-          </details>
-          <button type="button" className={styles.showResults} onClick={showResults}>Show {projects.length} {projects.length === 1 ? "project" : "projects"}<ArrowDown size={16} aria-hidden="true" /></button>
+        <div className={styles.options} id="project-options" data-expanded={more}>
+          <select aria-label="Industry" value={industry} onChange={e=>change({industry:[e.target.value]})}>
+            <option value="">All industries</option>{industries.map(s=><option key={s}>{s}</option>)}
+          </select>
+          <select aria-label="Website type" value={format} onChange={e=>change({format:[e.target.value]})}>
+            <option value="">All site types</option>{formats.map(s=><option key={s}>{s}</option>)}
+          </select>
+          <select aria-label="Sort projects" value={order} onChange={e=>change({sort:[e.target.value]})}>
+            <option value="">Featured first</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option>
+          </select>
         </div>
-      </aside>
-      <div className={styles.results} ref={resultsRef}>
-        <div className={styles.resultsBar}>
-          <p role="status" aria-live="polite" aria-atomic="true" tabIndex={-1} ref={countRef}>{projects.length === showcaseProjects.length ? `${projects.length} projects` : `${projects.length} of ${showcaseProjects.length} projects`}</p>
-          <span>Made for real businesses.</span>
+        <div className={styles.count}>
+          <span role="status">{projects.length} {projects.length===1?"project":"projects"}</span>
+          {filtered && <button type="button" onClick={reset}><X size={14}/>Clear filters</button>}
         </div>
-        {hasFilters && <div className={styles.activeFilters} aria-label="Selected filters">
-          {industryTags.filter(tag => industries.includes(tag.id)).map(tag => <button type="button" key={tag.id} onClick={() => toggle("industry", tag.id)} aria-label={`Remove ${tag.label} filter`}>{tag.label}<X size={13} aria-hidden="true" /></button>)}
-          {websiteTypeTags.filter(tag => types.includes(tag.id)).map(tag => <button type="button" key={tag.id} onClick={() => toggle("type", tag.id)} aria-label={`Remove ${tag.label} filter`}>{tag.label}<X size={13} aria-hidden="true" /></button>)}
-          {query && <button type="button" onClick={() => setQuery("")} aria-label="Clear search">Search: {query}<X size={13} aria-hidden="true" /></button>}
-          <button type="button" className={styles.clearFilters} onClick={reset}>Clear all filters</button>
-        </div>}
-        <div className={styles.grid} aria-label="Website project gallery">
-          {projects.map(project => {
-            const badge = getProjectBadge(project.url, project.slug);
-            const status = badge === "WIP" ? "In progress" : badge === "Sample" ? "Preview" : "Live";
-            const tags = [industryTags.find(tag => tag.id === project.industries[0])?.label, ...project.types.slice(0, 2).map(id => websiteTypeTags.find(tag => tag.id === id)?.label)];
-            return <article id={`project-${project.slug}`} key={project.slug} className={styles.project} data-project={project.slug} tabIndex={-1}>
-              <a className={styles.projectLink} href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.name} website (${status}; opens in a new tab)`}>
-                <ProjectPreview project={project} />
-                <div className={styles.caption}>
-                  <div className={styles.projectTitle}><h3>{project.name}</h3><span className={styles.status} data-status={status}>{status}</span></div>
-                  <span className={styles.action}>Visit website<ArrowUpRight size={16} aria-hidden="true" /></span>
-                </div>
-              </a>
-              <p className={styles.description}>{project.description}</p>
-              <ul className={styles.tags} aria-label="Project categories">{tags.map(tag => tag && <li key={tag}>{tag}</li>)}</ul>
-            </article>;
-          })}
-        </div>
-        {projects.length === 0 && <div className={styles.empty}>
-          <Search size={25} aria-hidden="true" /><h3>No projects match this combination.</h3><p>Try another industry, website type or search.</p><button type="button" className="rebuild-button-secondary" onClick={reset}>Show all projects</button>
-        </div>}
       </div>
     </div>
+    <div className={styles.grid}>
+      {projects.map(project=><ProjectCard key={project.href} project={project}/>)}
+    </div>
+    {!projects.length && <div className={styles.empty}>
+      <h2>No matching projects</h2><button className="rebuild-text-link" onClick={reset}>Show all projects</button>
+    </div>}
   </section>;
 }

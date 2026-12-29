@@ -38,9 +38,12 @@ function calendarUrl() {
   try { const url = new URL(process.env.NEXT_PUBLIC_BOOKING_URL || ""); return url.protocol === "https:" && !url.username && !url.password ? url.href : null; } catch { return null; }
 }
 export default async function BookCallPage({ searchParams }: { searchParams: Promise<{ service?: string; package?: string; tool?: string; focus?: string }> }) {
-  const { service, package: packageId, tool, focus } = await searchParams;
-  const toolName = tool === "follow-up-calculator" ? "Enquiry follow-up calculator" : tools.find(item => item.slug === tool)?.title;
-  const context = toolName || consultingServices.find(item => item.slug === focus)?.name;
+  const { service, package: packageId, tool, focus: requestedFocus } = await searchParams;
+  const focus = (requestedFocus === "carlow-hearing-crm" ? "crm-implementation" : requestedFocus);
+  const toolName = tool === "contract-mobilisation-check" ? "First Shift Check · Contract mobilisation" : tool === "follow-up-calculator" ? "Enquiry follow-up calculator" : tools.find(item => item.slug === tool)?.title;
+  const industry = requestedFocus === "audiology" ? "Audiology CRM and recalls"
+    : requestedFocus === "specialist-retail" ? "Specialist retail EPOS and ecommerce" : undefined;
+  const context = industry || toolName || (requestedFocus === "nitro-pos" ? "Retail POS and e-commerce · Nitro Sports Supplements" : undefined) || (requestedFocus === "carlow-hearing-crm" ? "CRM implementation · Carlow Hearing case study" : focus === "workshop" ? "Host a First Shift workshop" : consultingServices.find(item => item.slug === focus)?.name);
   const selectedPackage = getBusinessPackage(packageId);
   const discussion = selectedPackage && packageCall[selectedPackage.id];
   const isCrm = selectedPackage?.id === "crm-automation";
@@ -53,6 +56,8 @@ export default async function BookCallPage({ searchParams }: { searchParams: Pro
       <p>{isCrm
         ? <EditorText editorId="rebuild.app.website.book.a.call.page.tsx.text.158e23fa8168" identity="crm-automation" tag="p" value="Leave your number and we’ll get in touch to arrange a free 15-minute call about one process your team wants to improve." />
         : <EditorText editorId="rebuild.app.website.book.a.call.page.tsx.text.158e23fa8168" tag="p" value="15 minutes to work out your next step. Leave your number and we’ll get in touch to confirm a time." />}</p>
+      {industry && <p>{requestedFocus === "audiology" ? "Describe a fictional booking. Please leave out patient information." : "Bring the names of your till and website systems. Leave out customer and payment details."}</p>}
+      {!selectedPackage && <p>Prefer to write? <a className="rebuild-text-link" href={`mailto:hello@ingeniumconsulting.net?subject=${encodeURIComponent(context || "Consulting project enquiry")}`}>Email your project brief →</a></p>}
     </header>
     {toolName && <p className="call-help">We’ll see the tool name, {toolName}. Your answers and results stay in your browser.</p>}
     {discussion && !isCrm && <details className="call-discussion">
@@ -61,7 +66,7 @@ export default async function BookCallPage({ searchParams }: { searchParams: Pro
       <p>{discussion.detail}</p>
       <Link href={discussion.href} className="rebuild-text-link">{discussion.link}</Link>
     </details>}
-    <div className="call-page-layout"><div>{calendar && !selectedPackage && <BookingCalendar url={calendar} />}<LocalRequestForm contextName={context} key={`${context || ""}:${selectedPackage?.id || "general"}:${service || "not-sure"}`} kind="call" initialService={selectedPackage?.service || (validService(service) ? service : "not-sure")} initialPackage={selectedPackage?.id} initialNow={initialNow} /></div>
+    <div className="call-page-layout"><div>{calendar && !selectedPackage && <BookingCalendar url={calendar} />}<LocalRequestForm contextName={context} key={`${context || ""}:${selectedPackage?.id || "general"}:${service || "not-sure"}`} kind="call" initialService={selectedPackage?.service || (validService(service) ? service : focus === "audiology" ? "crm" : focus === "specialist-retail" ? "ecommerce" : !toolName && (focus === "crm-implementation" || focus === "marketing-automation") ? "crm" : !toolName && focus === "websites" ? "website" : "not-sure")} initialPackage={selectedPackage?.id} initialNow={initialNow} /></div>
       <aside className="call-page-aside" aria-label="About your free call">
         {isCrm && discussion ? <div className="crm-callback-agenda">
           <h2>What we’ll cover</h2>

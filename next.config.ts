@@ -4,6 +4,7 @@ import { editorRedirectMissing } from "./lib/website-editor/route-aliases";
 const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
+  outputFileTracingIncludes: { "/api/ebooks/*": ["./private/ebooks/*.pdf"] },
   turbopack: { root: process.cwd() },
   async redirects() {
     return [

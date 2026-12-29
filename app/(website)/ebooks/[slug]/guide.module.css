@@ -1,0 +1,24 @@
+.page { padding-top:clamp(1.5rem,4vw,4rem); }
+.layout { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(340px,1fr); gap:2.5rem clamp(2rem,6vw,6rem); margin-top:2rem; align-items:start; grid-template-rows:auto 1fr; }
+.page .intro h1 { font-size:clamp(2.4rem,5vw,4.4rem); margin-bottom:1.25rem; }
+.intro ul { display:grid; gap:.9rem; list-style:disc; padding-left:1.35rem; margin-top:1.75rem; }
+.intro li::marker { color:#087f78; }
+.panel { grid-column:2; grid-row:1 / 3; background:white; border:1px solid #d9e2ec; border-radius:12px; overflow:hidden; }
+.layout img { width:100%; height:auto; display:block; }
+.form { display:grid; gap:1rem; padding:clamp(1.25rem,2.5vw,2rem); }
+.page .layout h2 { font-size:1.6rem; }
+.form label { display:grid; gap:.4rem; font-weight:600; }
+.form input:not([type=checkbox],[hidden]) { width:100%; padding:.65rem; border:1px solid #7a889d; border-radius:.3rem; font-size:1rem; font-weight:400; }
+.form .choice { grid-template-columns:1.15rem 1fr; gap:.65rem; align-items:start; font-weight:400; font-size:.94rem; line-height:1.5; }
+.choice input { width:1.1rem; height:1.1rem; margin-top:.15rem; accent-color:#1767c3; }
+.form button { cursor:pointer; }
+.form button:disabled { opacity:.75; cursor:progress; }
+.form [role=alert] { color:#b42318; overflow-wrap:anywhere; }
+.form small { font-size:.875rem; line-height:1.55; color:#55647b; }
+.form small a { color:#1767c3; text-decoration:underline; }
+.preview img { border:1px solid #d9e2ec; border-radius:8px; margin-top:1.25rem; }
+@media(max-width:760px) {
+  .layout { grid-template-columns:minmax(0,1fr); gap:1.75rem; }
+  .panel { grid-area:auto; }
+  .page .intro h1 { font-size:clamp(2rem,9vw,3rem); }
+}

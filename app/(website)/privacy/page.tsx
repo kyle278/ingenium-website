@@ -28,6 +28,8 @@ export default function PrivacyPage() {
           title: "How information is used",
           body: "Information is used to respond to enquiries, prepare demos or reviews, provide requested services, improve the website, maintain records, and protect the website and business systems from abuse.",
           items: [
+            "Recording your name, work email, company and requested ebook to manage access to selected downloads.",
+            "Sending occasional guides and consulting updates if you opt in. You can unsubscribe or contact hello@ingeniumconsulting.net to stop these emails.",
             "Responding to contact, demo, technical review, and teardown requests.",
             "Preparing project scopes, implementation recommendations, and support replies.",
             "Improving website performance, page clarity, and lead routing.",

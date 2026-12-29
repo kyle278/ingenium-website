@@ -24,6 +24,6 @@ export const examples = [
     gap: "A buyer accepts a survey fee and the office reserves a slot. The estate agent holds the keys, but the surveyor only has the buyer’s details. An appointment in the diary looks confirmed even though nobody has arranged entry.",
     change: "Separate a provisional visit from a confirmed one. Record who controls access, how entry will be arranged and when it was agreed. Give the office coordinator a task to check missing details the previous working day. Share only the information the surveyor needs.",
     test: "Try booking a visit without an access contact. The slot should remain provisional and the coordinator should see the missing detail. Once confirmed, check that the surveyor can find the arrangement. Count visits delayed by access issues over the next month.",
-    href: "/ebooks/implementation-checklist.pdf", action: "Download the implementation checklist"
+    href: "/ebooks/implementation-checklist", action: "Preview the implementation checklist"
   }
 ];

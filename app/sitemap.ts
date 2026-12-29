@@ -1,3 +1,4 @@
+import { gatedGuides } from "@/lib/ebooks";
 import type { MetadataRoute } from "next";
 import { getPublishedProjects } from "@/lib/portalIntegration/projects";
 import { PUBLIC_DISCOVERY_PATHS, SITE_URL } from "@/lib/seo";
@@ -19,5 +20,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // An optional blog connection must not remove the rest of the site from discovery.
     console.warn("Blog sitemap unavailable; returning main pages and published projects.");
   }
-  return [...staticRoutes, ...projectRoutes, ...blogRoutes];
+  return [...staticRoutes, ...projectRoutes, ...blogRoutes, ...gatedGuides.map(g => ({url: SITE_URL + "/ebooks/" + g.slug}))];
 }

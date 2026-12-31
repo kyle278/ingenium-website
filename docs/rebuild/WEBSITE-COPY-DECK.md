@@ -12,7 +12,7 @@ Read alongside [launch plan](INGENIUM-LAUNCH-PLAN.md), [readiness audit](LAUNCH-
 2. **Workflow proof:** the form-to-CRM connection must pass the audit's capture, mapping, ordinary client access, ownership and recovery checks. A success response alone is insufficient. Customer copy below deliberately makes no promise of autonomous AI or live automatic follow-up. The enquiry journey includes a human next step. Optional automation is excluded from the launch package copy until independently accepted; do not insert it simply because a builder screen exists.
 3. **Proof publication:** restore and verify every case URL, obtain client permission, and confirm delivered scope before publishing named cards. There are no invented testimonials, metrics, awards, accreditation badges or deadlines here. The named case drafts use existing homepage descriptions and still need owner confirmation. CRM and Connected proof require their own evidence; website cases must not be presented as CRM implementations.
 4. **People:** Kyle Redmond, Clayton Long and Sophie Coleman and their roles are based on the current [team page](https://www.ingeniumconsulting.net/team). Reconfirm role, involvement and photograph permission. Do not claim direct access to a particular person beyond capacity.
-5. **Contact:** parent browser audit verified `hello@ingeniumconsulting.net`, `+353 85 830 2554` and Carlow, Ireland. Verify again at implementation. The one-business-day response line is optional and may appear only after Clayton or another named owner and a backup accept it operationally. Use the default message without a deadline otherwise. This is a response target, never a resolution SLA.
+5. **Contact:** use `hello@ingeniumconsulting.net`, `+353 85 148 4462` and Carlow, Ireland. Verify again at implementation. The one-business-day response line is optional and may appear only after Clayton or another named owner and a backup accept it operationally. Use the default message without a deadline otherwise. This is a response target, never a resolution SLA.
 6. **Legal and cookies:** preserve the actual approved privacy, data-handling and contractual policy content until its factual/legal review is complete. This deck supplies introductory and interface copy only. Do not treat it as a determination of lawful basis or a replacement legal policy. Verify providers, purposes, categories, retention and transfers. Show only cookie categories actually present. Copy saying optional tools wait for permission is publishable only after that behaviour is verified. Forms must work independently of optional analytics consent. Do not rely on an ignored UI checkbox or preventDefault handler as a consent control.
 7. **Ownership and exit:** the pricing FAQ proposes client control of domain/data, transfer of agreed bespoke site assets after payment, and retained Ingenium platform IP. Confirm contracts and actual export/hosting transfer procedures first. If unapproved, omit the entire ownership answer and retain the safe alternative provided in its internal note.
 8. **Support:** the support page is a plain-language service guide, not a replacement for contractual support terms. Confirm channels and included support hours. No 24/7 or guaranteed fix time is stated.
@@ -77,7 +77,7 @@ Support · Security review · Data handling · Privacy · Cookie settings
 
 hello@ingeniumconsulting.net
 
-+353 85 830 2554
++353 85 148 4462
 
 Carlow, Ireland
 
@@ -891,7 +891,7 @@ We will use the details you provide to respond to this enquiry. Read our Privacy
 
 Email hello@ingeniumconsulting.net
 
-Call +353 85 830 2554
+Call +353 85 148 4462
 
 Carlow, Ireland
 
@@ -1182,7 +1182,7 @@ Please wait a little before trying again. If you need to get in touch now, email
 
 **CUSTOMER COPY — unavailable form**
 
-The enquiry form is temporarily unavailable. Please email hello@ingeniumconsulting.net or call +353 85 830 2554.
+The enquiry form is temporarily unavailable. Please email hello@ingeniumconsulting.net or call +353 85 148 4462.
 
 **CUSTOMER COPY — confirmed stored request**
 

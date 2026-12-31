@@ -27,7 +27,8 @@ export const SITE_NAME = "Ingenium Consulting";
 export const ORGANIZATION_NAME = "Ingenium Digital Consulting";
 export const ORGANIZATION_ALTERNATE_NAME = "Ingenium Consulting";
 export const ORGANIZATION_LEGAL_NAME = "Ingenium Digital Consulting";
-export const ORGANIZATION_PHONE = "+353 85 830 2554";
+export const ORGANIZATION_PHONE = "+353 85 148 4462";
+export const ORGANIZATION_TEL = "tel:" + ORGANIZATION_PHONE.replaceAll(" ", "");
 export const ORGANIZATION_EMAIL = "hello@ingeniumconsulting.net";
 export const ORGANIZATION_ADDRESS = {
   streetAddress: "87 Barrowvale, Graiguecullen",

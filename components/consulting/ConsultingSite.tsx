@@ -12,12 +12,8 @@ export function ConsultingCta({ focus }: { focus?: string } = {}) {
     <Link href={focus ? `/book-a-call?focus=${focus}` : "/book-a-call"} className="consult-button">Request a free discovery call</Link></section>;
 }
 
-export function ServiceList({ heading: Heading = "h2" }: { heading?: "h2" | "h3" }) {
-  return <div className="consult-services">{consultingServices.map(service =>
-    <Link className="consult-service-row" href={`/services/${service.slug}`} key={service.slug}>
-      <Heading>{service.name}</Heading><p>{service.short}</p><span>Explore service →</span>
-    </Link>)}</div>;
-}
+import ServiceList from "./ServiceStudio";
+export { ServiceList };
 
 export function ConsultingHome() {
   const founder = teamMembers[0];

@@ -1,0 +1,73 @@
+.service-studio{--ease:cubic-bezier(.16,1,.3,1);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:18px;position:relative;isolation:isolate;scroll-margin-top:100px;overflow-anchor:none}
+.studio-panel{isolation:isolate;position:relative;display:grid;align-items:center;border-radius:18px;padding:32px 38px;overflow:hidden;color:white;background:radial-gradient(ellipse at 68% 0%,#1b4c73,transparent 73%),#0e2440;z-index:2}
+.studio-panel:before{content:"";position:absolute;inset:0;background:radial-gradient(#9ad4f53d 1px,transparent 1.15px) 0 0/14px 14px;mask-image:linear-gradient(20deg,transparent 30%,#000);z-index:-1}
+.studio-feature-art{max-width:300px;margin:0 auto 14px;color:#79f1d8}
+.studio-label{color:#8cead8;font-weight:650;font-size:15px}
+.service-studio .studio-panel :is(h2,h3){margin:10px 0 12px;color:white;font-size:clamp(26px,2.55vw,38px);letter-spacing:-.045em;line-height:1.13;text-wrap:balance}
+.service-studio .studio-panel p{font-size:15px;color:#d0dfed;line-height:1.55}
+.service-studio .studio-panel a{display:inline-flex;align-items:center;gap:12px;font-size:15px;background:white;color:#13324f;padding:12px 18px;margin-top:20px;border-radius:6px;font-weight:600;letter-spacing:normal}
+.service-studio .studio-panel a:hover{background:#a6f4e3}
+.service-studio .studio-panel a:focus-visible{outline-color:#89f7dc}
+.studio-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:16px}
+.service-studio .studio-choice{display:grid;margin:0;font-size:clamp(19px,1.7vw,23px);line-height:1.2;letter-spacing:-.035em;text-wrap:initial}
+.studio-choice a{display:flex;flex-direction:column;justify-content:center;position:relative;gap:12px;padding:22px;border-radius:18px;background:linear-gradient(145deg,#e1edf9,#f2f7ff);color:var(--consult-ink);transition:box-shadow .4s}
+.studio-choice :is([data-art="1"],[data-art="3"]){background:linear-gradient(135deg,#d9f3ed,#f2fbf9)}
+.studio-choice a>svg{position:absolute;right:14px;top:14px;transition:translate .35s}
+.studio-art{width:88%;max-width:215px;margin:auto;color:#4381eb}
+[data-art="1"] .studio-art,[data-art="3"] .studio-art{color:#0caa9b}
+.studio-choice:nth-child(2){--wait:-1.35s}
+.studio-choice:nth-child(3){--wait:-2.7s}
+.studio-choice:nth-child(4){--wait:-4.05s}
+.studio-flight{position:absolute;inset:0;pointer-events:none}
+.studio-flight .studio-choice{z-index:4}
+.studio-flight .studio-panel,.studio-return{z-index:1}
+.studio-moving{pointer-events:none}
+.studio-moving:before{content:"";position:absolute;inset:0;right:calc(57.45% + 10px);background:#e8eff6;border-radius:18px;z-index:-1}
+.studio-entered>.studio-panel>div,.studio-entered>.studio-options>.studio-choice{animation:studio-rise .55s var(--ease) backwards}
+.studio-entered>.studio-options>.studio-choice:nth-child(even){animation-delay:.1s}
+@keyframes studio-rise{from{transform:translateY(25px) scale(.97);opacity:0}}
+@media(hover:hover){
+.studio-choice a:hover{box-shadow:0 12px 32px -14px #143c6766}
+.studio-choice a:hover>svg{translate:3px -3px}
+.studio-choice a:hover .done{translate:7px -6px}
+.studio-choice a:hover .mini{translate:-8px 5px}
+}
+@media(max-width:980px){
+.studio-choice a{padding:18px 12px}
+.studio-panel{padding:24px}
+}
+@media(max-width:760px){
+.service-studio{grid-template-columns:minmax(0,1fr);gap:10px}
+.studio-moving:before{display:none}
+.studio-panel{padding:20px 21px;border-radius:14px}
+.studio-feature-art{width:63%;max-width:192px;margin-bottom:6px}
+.service-studio .studio-panel :is(h2,h3){font-size:25px}
+.service-studio .studio-panel p,.studio-label{font-size:14px}
+.service-studio .studio-panel a{margin-top:12px;font-size:14px;padding:10px 14px}
+.studio-options{gap:10px}
+.studio-choice a{padding:15px 12px;gap:5px;border-radius:13px}
+.studio-choice a>svg{width:16px;right:10px;top:9px}
+.service-studio .studio-choice{font-size:clamp(14px,4.1vw,18px);overflow-wrap:anywhere}
+.studio-art{width:90%}
+.studio-choice span:nth-child(2){min-height:2.4em}
+}
+.service-studio:not(.studio-visible) .art *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.service-studio *{animation:none!important;transition:none!important;translate:none!important}.service-studio .spark,.service-studio .beam{display:none}}
+.service-studio .art{width:100%;display:block;overflow:visible}
+.service-studio .beam,.service-studio .spark{animation:studio-relay 4.8s cubic-bezier(.42,0,.58,1) var(--wait,0s) infinite;filter:drop-shadow(0 0 4px currentColor)}
+.service-studio .spark{animation-name:studio-fly}.service-studio .second .spark,.service-studio .second .beam{animation-delay:calc(var(--wait,0s) - 2.4s)}
+@keyframes studio-relay{0%{stroke-dashoffset:14;opacity:0}10%,85%{opacity:1}100%{stroke-dashoffset:-86;opacity:0}}
+@keyframes studio-fly{0%{offset-distance:0%;opacity:0}10%,85%{opacity:1}100%{offset-distance:100%;opacity:0}}
+.service-studio .sheet,.service-studio .backpane,.service-studio .token,.service-studio .receipt,.service-studio .mini,.service-studio .chip,.service-studio .done,.service-studio .level,.service-studio .bubble{transform-box:fill-box;transform-origin:center}
+.service-studio .sheet,.service-studio .token,.service-studio .receipt,.service-studio .mini,.service-studio .chip,.service-studio .done,.service-studio .bubble{filter:drop-shadow(0 8px 7px #031c451f)}
+.service-studio .sheet,.service-studio .mini{animation:studio-sheet 6s ease-in-out var(--wait,0s) infinite}
+.service-studio .backpane,.service-studio .done{animation:studio-rear 6s ease-in-out var(--wait,0s) infinite}
+.service-studio .token,.service-studio .chip{animation:studio-float 4.8s ease-in-out var(--wait,0s) infinite}
+.service-studio .receipt{animation:studio-arrive 4.8s var(--ease) var(--wait,0s) infinite}
+.service-studio .check{stroke-dasharray:30;animation:studio-tick 4.8s ease-out var(--wait,0s) infinite}
+@keyframes studio-sheet{0%,100%{transform:translate(-3px,1px) rotate(-4deg)}50%{transform:translate(1px,-5px) rotate(-1deg)}}
+@keyframes studio-rear{0%,100%{transform:rotate(6deg) translate(0,-2px)}50%{transform:rotate(10deg) translate(5px,1px)}}
+@keyframes studio-float{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(7px) rotate(-4deg)}}
+@keyframes studio-arrive{0%,100%{transform:translate(0,0)}42%{transform:translate(-5px,4px)}54%{transform:translate(3px,-3px) scale(1.05)}70%{transform:translateY(-1px)}}
+@keyframes studio-tick{0%,32%,100%{stroke-dashoffset:0}43%{stroke-dashoffset:30}60%{stroke-dashoffset:0}}
+.service-studio .token,.service-studio .receipt,.service-studio .mini,.service-studio .done{transition:translate .45s var(--ease)}

@@ -368,7 +368,7 @@ for (const path of ["/websites", "/crm", "/connected", "/pricing", "/services", 
 // The three-package IA is canonical. Keep metadata free of expiring offer prices.
 const corePackagePages: Record<string, [string, string]> = {
   "/": ["Business Growth & Automation for Irish Businesses | Ingenium", "Ingenium sets up CRM and follow-up workflows for Irish teams. Keep your website or connect a new one to manage enquiries. Based in Carlow."],
-  "/packages": ["Consulting Engagements & Pricing | Ingenium Consulting", "Compare process discovery from €2,500, ongoing advice from €1,500 per month and standard CRM and website packages."],
+  "/packages": ["Consulting Engagements & Pricing | Ingenium Consulting", "Compare the €2,500 monthly Consulting Partnership with €1,500 monthly Advisory, one-off process discovery and CRM and website packages."],
   "/starter-website": ["One-Page Website Package for Irish Small Businesses | Ingenium", "See what’s included in a starter website with up to five sections, a mobile-friendly layout, an enquiry form, hosting and ongoing technical care."],
   "/business-growth": ["Website & Glyde CRM Package for Enquiries | Ingenium", "Connect your new website to Glyde so enquiries reach your sales pipeline. Includes one agreed enquiry workflow and training."],
   "/crm-automation": ["Glyde CRM Package for Quotes & Renewals | Ingenium", "See who owns each open quote and when follow-up is due. Glyde brings quotes and renewals into one pipeline your team can test."],
@@ -417,7 +417,7 @@ const consultingPages: Record<string, [string, string]> = {
 const serviceMetadata: Record<string, [string, string]> = {
   "digital-strategy": ["Business Process Mapping & Improvement in Ireland | Ingenium", "Trace one workflow with your team. Get a process map, options and a written recommendation on what to change before investing in software."],
   "crm-implementation": ["CRM Implementation & Integration in Ireland | Ingenium", "Plan your CRM rollout, migrate customer records and connect sales with delivery. We configure your system, test handovers and train your team."],
-  "ongoing-consultancy": ["Ongoing CRM & Business Systems Advice | Ingenium", "Get monthly or quarterly help with reporting, Salesforce and other business systems. Agree priorities, review changes and plan the next improvements."],
+  "ongoing-consultancy": ["Monthly CRM Consulting & Advisory | Ingenium", "Compare 25 hours of hands-on CRM consulting for €2,500 a month with 12 hours of advisory support for €1,500. See scope, response times and terms."],
   "marketing-automation": ["Marketing Automation & Pardot Consulting | Ingenium", "Connect campaigns to sales enquiries, set follow-up rules and check which activity leads to work. Get help with Pardot or your existing email platform."],
   websites: ["Website Design for Irish Service Businesses | Ingenium", "Help customers choose a service and request a quote. We design mobile pages and test how each enquiry reaches your team by email or CRM."],
 };

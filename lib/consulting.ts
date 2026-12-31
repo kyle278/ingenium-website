@@ -24,9 +24,9 @@ export const consultingServices = [
     outcome: "We agree what staff should be able to do in the CRM and test those tasks before launch. Glyde, formerly Ingenium Portal, is our preferred platform where it fits. Its subscription is separate from consulting.",
   },
   {
-    slug: "ongoing-consultancy", name: "Ongoing consultancy", short: "Keep improving as your business changes.",
-    headline: "Ongoing CRM and business systems advice",
-    intro: "What keeps slipping down the list after launch? We review your priorities with you each month or quarter and help your team make agreed changes to Salesforce, Pardot, your website or other business systems.",
+    slug: "ongoing-consultancy", name: "Ongoing consultancy", short: "Choose hands-on consulting at €2,500 a month or advisory support at €1,500.",
+    headline: "Monthly CRM and consulting partnerships",
+    intro: "Choose who puts improvements into practice. We can manage your CRM, automate workflows and train your team, or guide your team as they make the changes.",
     problemTitle: "When is ongoing consultancy useful?",
     scopeTitle: "What each review covers",
     callTitle: "What keeps getting pushed back?",

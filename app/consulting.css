@@ -178,3 +178,7 @@
 
 .consult-adviser { width: 100%; max-width: 24rem; justify-self: center; }
 .consult-adviser img { aspect-ratio: 1.15; object-position: center 24%; }
+
+.partnership-intro {max-width:70rem;margin:clamp(1.25rem,4vw,3rem) auto 0}
+.consult-page .partnership-intro h1 {font-size:clamp(2rem,4vw,3.8rem);margin:.75rem 0 1rem}
+.partnership-intro .consult-lead {max-width:70ch}

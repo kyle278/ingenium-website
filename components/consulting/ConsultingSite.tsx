@@ -1,3 +1,4 @@
+import Partnerships from "@/components/consulting/Partnerships";
 import Image from "next/image";
 import Link from "next/link";
 import { EditorFlow, EditorSection, EditorText } from "@/components/website-editor/Editable";
@@ -72,6 +73,15 @@ export function ConsultingHome() {
 
 export function ConsultingServicePage({ slug }: { slug: string }) {
   const service = consultingServices.find(item => item.slug === slug)!;
+  if (slug === "ongoing-consultancy") return <article className="consult-page">
+    <header className="partnership-intro">
+      <Link className="consult-link" href="/services">← All services</Link>
+      <h1>{service.headline}</h1>
+      <p className="consult-lead">{service.intro}</p>
+    </header>
+    <Partnerships />
+    <ConsultingCta focus={slug} />
+  </article>;
   return <article className="consult-page"><header className="consult-page-hero">
     <Link className="consult-link" href="/services">← All services</Link>
     <p className="consult-label">{service.name}</p><h1>{service.headline}</h1>
@@ -82,10 +92,8 @@ export function ConsultingServicePage({ slug }: { slug: string }) {
     <section className="consult-section consult-split"><div><h2>{service.scopeTitle}</h2><p>{service.outcome}</p></div>
       <ul className="consult-deliverables">{service.deliverables.map(item => <li key={item}>{item}</li>)}</ul></section>
     {slug !== "websites" && <section className="consult-section consult-split">
-      <h2>{slug === "ongoing-consultancy" ? "Monthly and quarterly consulting fees" : "What does discovery cost?"}</h2>
-      <div><p>{slug === "ongoing-consultancy"
-        ? "Monthly consulting starts at €1,500 for a review and action plan. We quote additional work separately. If your priorities change less often, ask about a quarterly review."
-        : "The first 15-minute call is free. Discovery starts at €2,500 for one workflow. You receive a process map, options and a written recommendation. Implementation and integrations are quoted separately."}</p>
+      <h2>What does discovery cost?</h2>
+      <div><p>The first 15-minute call is free. Discovery starts at €2,500 for one workflow. You receive a process map, options and a written recommendation. Implementation and integrations are quoted separately.</p>
         <div className="consult-actions"><Link className="consult-link" href="/packages">Compare engagements and packages →</Link></div>
       </div></section>}
     {slug === "crm-implementation" && <section className="consult-section consult-split">

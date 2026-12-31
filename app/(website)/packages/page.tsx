@@ -1,3 +1,4 @@
+import Partnerships from "@/components/consulting/Partnerships";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { EditorFlow, EditorSection, EditorText } from "@/components/website-editor/Editable";
@@ -41,18 +42,13 @@ export default async function PackagesPage() {
       <p className="brand-eyebrow">Engagements &amp; pricing</p>
       <h1 id="packages-title"><EditorText editorId="core-packages.v2.compare.headline" tag="h1" value="Consulting fees and project packages" /></h1>
       <p className="rebuild-lead">If a change spans teams or systems, start with a consulting conversation. For one sales pipeline or a website with a defined scope, explore our standard packages.</p>
+      <Partnerships />
       <div className="engagement-options">
         <div>
           <h2>Process discovery</h2>
           <strong>From €2,500 per engagement</strong>
           <p>Start with one workflow. We map the handover, identify the main constraint and give you a written recommendation. Implementation, migration and integration are quoted separately.</p>
           <Link className="rebuild-text-link" href="/services/digital-strategy">Explore paid discovery →</Link>
-        </div>
-        <div>
-          <h2>Ongoing consultancy</h2>
-          <strong>From €1,500 per month</strong>
-          <p>Start with a monthly review of one process, an agreed action list and advice on the next change. Additional delivery time is scoped separately. Quarterly arrangements are also available.</p>
-          <Link className="rebuild-text-link" href="/services/ongoing-consultancy">Explore ongoing advice →</Link>
         </div>
       </div>
       <p>Consulting fees exclude software subscriptions. Where it fits your requirements, our preferred CRM is Glyde, formerly Ingenium Portal.</p>
